@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Beranda — PPDB SMK Negeri 2 Bandung</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'] },
+          colors: {
+            brand: {
+              50:'#eff6ff',100:'#dbeafe',200:'#bfdbfe',300:'#93c5fd',400:'#60a5fa',
+              500:'#3b82f6',600:'#2563eb',700:'#1d4ed8',800:'#1e40af',900:'#1e3a8a',950:'#172554'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    html { scroll-behavior: smooth; }
+    .dot-grid { background-image: radial-gradient(rgba(255,255,255,.18) 1px, transparent 1px); background-size: 24px 24px; }
+    .hero-grid { background-image: linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px); background-size: 32px 32px; -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,.85), transparent 85%); mask-image: linear-gradient(to bottom, rgba(0,0,0,.85), transparent 85%); }
+    .eyebrow::before { content: ""; display: inline-block; width: 24px; height: 2px; margin-right: 8px; vertical-align: middle; background: #2563eb; }
+  </style>
+</head>
+<body class="bg-white font-sans text-slate-600 antialiased">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-50 border-b border-slate-200 bg-white/90 backdrop-blur-md">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex h-16 items-center justify-between">
+        <a href="index.html" class="flex items-center gap-3">
+          <span class="grid h-10 w-10 place-items-center rounded-xl bg-brand-600 text-white shadow-lg shadow-brand-600/25">
+            <svg class="h-6 w-6" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3L1 9l11 6 11-6-11-6zm-2.5 8.83v3.66c-2.38.42-4.2 1.85-5 3.51L12 21l7.5-5c-.8-1.66-2.62-3.09-5-3.51v-3.66L12 14.5l-2.5-2.67zM21 11v6h1v-6h-1z"/></svg>
+          </span>
+          <span class="leading-tight">
+            <span class="block text-base font-extrabold tracking-tight text-slate-900">PPDB <span class="text-brand-600">2026</span></span>
+            <span class="block text-[11px] font-medium text-slate-500">SMK Negeri 2 Bandung</span>
+          </span>
+        </a>
+        <nav class="hidden items-center gap-8 text-sm font-semibold text-slate-600 md:flex">
+          <a href="index.html" class="text-brand-600">Beranda</a>
+          <a href="katalog.html" class="transition hover:text-brand-600">Pendaftar</a>
+          <a href="#panduan" class="transition hover:text-brand-600">Panduan</a>
+          <a href="#pengumuman" class="transition hover:text-brand-600">Pengumuman</a>
+        </nav>
+        <div class="flex items-center gap-2 sm:gap-3">
+          <a href="login.html" class="hidden rounded-lg px-3 py-2 text-sm font-semibold text-slate-600 transition hover:bg-slate-100 hover:text-brand-600 sm:inline-flex">Login Panitia</a>
+          <a href="form-aksi.html" class="rounded-lg bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white shadow-md shadow-brand-600/25 transition hover:bg-brand-700">Daftar Sekarang</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="relative overflow-hidden bg-brand-950 text-white">
+    <div class="absolute inset-0 bg-brand-950"></div>
+    <div class="dot-grid absolute inset-0 opacity-20"></div>
+    <div class="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
+      <div class="grid items-center gap-12 lg:grid-cols-2">
+        <div>
+          <span class="inline-flex items-center rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-xs font-semibold text-blue-100">PPDB 2026 · SMK Negeri 2 Bandung</span>
+          <h1 class="mt-6 text-4xl font-extrabold leading-[1.1] tracking-tight sm:text-5xl lg:text-6xl">
+            Pendaftaran Siswa Baru<br /><span class="text-amber-300">Tahun Ajaran 2026/2027</span>
+          </h1>
+          <p class="mt-5 max-w-xl text-base leading-relaxed text-blue-100 sm:text-lg">
+            Portal pendaftaran online SMK Negeri 2 Bandung. Isi formulir, unggah berkas, dan pantau status verifikasi melalui halaman ini.
+          </p>
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a href="form-aksi.html" class="inline-flex items-center gap-2 rounded-xl bg-amber-400 px-5 py-3 text-sm font-bold text-slate-900 shadow-lg shadow-amber-400/20 transition hover:bg-amber-300">
+              Isi Formulir Pendaftaran
+              <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M12.293 5.293a1 1 0 011.414 0l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-2.293-2.293a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
+            </a>
+            <a href="#panduan" class="inline-flex items-center gap-2 rounded-xl border border-white/25 bg-white/5 px-5 py-3 text-sm font-semibold text-white transition hover:bg-white/10">
+              <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"/></svg>
+              Lihat Panduan
+            </a>
+          </div>
+          <div class="mt-10 grid max-w-lg grid-cols-3 gap-4 border-t border-white/15 pt-6">
+            <div><p class="text-2xl font-extrabold text-white">7</p><p class="mt-1 text-xs text-blue-200">Kompetensi Keahlian</p></div>
+            <div><p class="text-2xl font-extrabold text-white">0</p><p class="mt-1 text-xs text-blue-200">Pendaftar Masuk</p></div>
+            <div><p class="text-2xl font-extrabold text-amber-300">2026/2027</p><p class="mt-1 text-xs text-blue-200">Tahun Ajaran</p></div>
+          </div>
+        </div>
+
+        <div class="relative mx-auto w-full max-w-md">
+          <div class="rounded-2xl border border-white/20 bg-white/10 p-5 shadow-xl">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-widest text-blue-200">Informasi Pendaftaran</span>
+              <span class="rounded-full bg-white/10 px-2.5 py-1 text-[10px] font-bold text-white">PPDB 2026</span>
+            </div>
+            <div class="mt-6 flex items-center gap-4">
+              <span class="grid h-16 w-16 place-items-center rounded-2xl bg-white/10 text-white"><svg class="h-8 w-8" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3L1 9l11 6 11-6-11-6zm-2.5 8.83v3.66c-2.38.42-4.2 1.85-5 3.51L12 21l7.5-5c-.8-1.66-2.62-3.09-5-3.51v-3.66L12 14.5l-2.5-2.67zM21 11v6h1v-6h-1z"/></svg></span>
+              <div>
+                <p class="text-lg font-bold text-white">SMK Negeri 2 Bandung</p>
+                <p class="text-xs text-blue-200">Jl. Ciliwung No. 4, Bandung</p>
+              </div>
+            </div>
+            <div class="mt-6 grid grid-cols-2 gap-3">
+              <div class="rounded-xl bg-white/10 p-3"><p class="text-[10px] uppercase tracking-wide text-blue-200">Program</p><p class="mt-1 text-sm font-bold text-white">7 kompetensi keahlian</p></div>
+              <div class="rounded-xl bg-white/10 p-3"><p class="text-[10px] uppercase tracking-wide text-blue-200">Status</p><p class="mt-1 text-sm font-bold text-white">Formulir daring</p></div>
+            </div>
+            <div class="mt-5 border-t border-white/15 pt-4">
+              <p class="text-[11px] text-blue-200">Alur Pendaftaran</p>
+              <p class="mt-1 text-sm font-bold text-white">Formulir → Berkas → Verifikasi</p>
+            </div>
+          </div>
+          <div class="absolute -bottom-6 -left-4 hidden rounded-xl border border-slate-100 bg-white px-4 py-3 shadow-xl sm:block">
+            <p class="text-[10px] font-semibold uppercase tracking-wide text-slate-400">Pengisian Formulir</p>
+            <p class="text-sm font-extrabold text-slate-900">5 langkah</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Identitas Sekolah -->
+  <section class="border-b border-slate-200 bg-white">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid divide-y divide-slate-100 sm:grid-cols-2 lg:grid-cols-4 lg:divide-x lg:divide-y-0">
+        <div class="border-t-2 border-brand-100 px-1 py-5 sm:px-5">
+          <p class="text-[10px] font-bold uppercase tracking-widest text-brand-600">Alamat</p>
+          <p class="mt-2 text-sm font-semibold leading-relaxed text-slate-800">Jl. Ciliwung No. 4, Bandung</p>
+        </div>
+        <div class="border-t-2 border-brand-100 px-1 py-5 sm:px-5">
+          <p class="text-[10px] font-bold uppercase tracking-widest text-brand-600">Telepon</p>
+          <p class="mt-2 text-sm font-semibold text-slate-800">022-7234285</p>
+        </div>
+        <div class="border-t-2 border-brand-100 px-1 py-5 sm:px-5">
+          <p class="text-[10px] font-bold uppercase tracking-widest text-brand-600">Email</p>
+          <p class="mt-2 break-all text-sm font-semibold text-slate-800">humas@smkn2bandung.sch.id</p>
+        </div>
+        <div class="border-t-2 border-amber-200 px-1 py-5 sm:px-5">
+          <p class="text-[10px] font-bold uppercase tracking-widest text-amber-600">Motto</p>
+          <p class="mt-2 text-sm font-extrabold tracking-wide text-slate-800">JUARA</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tentang -->
+  <section id="tentang" class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
+    <div class="grid items-center gap-12 lg:grid-cols-2">
+      <div>
+        <p class="eyebrow text-sm font-bold uppercase tracking-widest text-brand-600">Tentang Sekolah</p>
+        <h2 class="mt-3 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">SMK Negeri 2 Bandung</h2>
+        <p class="mt-5 leading-relaxed text-slate-600">
+          SMK Negeri 2 Bandung menyelenggarakan pendidikan kejuruan yang berbasis kompetensi dan karakter. Sekolah ini berkomitmen mewujudkan lulusan yang cakap, mandiri, dan siap bersaing di dunia kerja.
+        </p>
+        <div class="mt-8 space-y-5">
+          <div class="flex gap-4">
+            <span class="mt-0.5 grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-brand-50 text-brand-600"><svg class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path d="M10 2l8 4v2h-2v6a2 2 0 01-2 2H6a2 2 0 01-2-2V8H2V6l8-4zm-4 6v6h8V8H6zm4 9a2 2 0 100 4 2 2 0 000-4z"/></svg></span>
+            <div><h3 class="font-bold text-slate-900">Visi</h3><p class="mt-1 text-sm">Mewujudkan Generasi Waluya, Kompeten, dan Berdayasaing Global.</p></div>
+          </div>
+          <div class="flex gap-4">
+            <span class="mt-0.5 grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-amber-50 text-amber-600"><svg class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 2a8 8 0 100 16 8 8 0 000-16zm1 11a1 1 0 11-2 0 1 1 0 012 0zm-.25-7.75a1.25 1.25 0 00-1.5 1.25v3.5a1 1 0 002 0v-3.5a1.25 1.25 0 00-.5-1.25z" clip-rule="evenodd"/></svg></span>
+            <div><h3 class="font-bold text-slate-900">Misi</h3><p class="mt-1 text-sm">Menyelenggarakan pembelajaran kejuruan yang relevan dengan kebutuhan industri dan mengembangkan karakter siswa.</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="relative">
+        <div class="aspect-[4/3] overflow-hidden rounded-3xl border-t-4 border-amber-300 bg-brand-900 p-8 shadow-xl">
+          <div class="flex h-full flex-col justify-between">
+            <div class="flex justify-between text-white/60">
+              <svg class="h-10 w-10" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3L1 9l11 6 11-6-11-6z"/></svg>
+              <span class="text-xs font-bold uppercase tracking-[0.3em]">Bandung</span>
+            </div>
+            <div class="text-white">
+              <p class="text-sm font-semibold text-blue-200">Motto Sekolah</p>
+              <p class="mt-2 text-3xl font-extrabold leading-tight">JUARA</p>
+              <div class="mt-6 flex gap-6">
+                <div><p class="text-2xl font-extrabold text-amber-300">7</p><p class="text-xs text-blue-200">Kompetensi Keahlian</p></div>
+                <div><p class="text-2xl font-extrabold text-amber-300">A</p><p class="text-xs text-blue-200">Akreditasi</p></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="absolute -bottom-5 -left-5 hidden rounded-2xl border border-slate-100 bg-white p-5 shadow-xl sm:block">
+          <p class="text-xs font-bold text-slate-900">Alamat Sekolah</p>
+          <p class="mt-1 text-[11px] text-slate-500">Jl. Ciliwung No. 4, Bandung</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Fasilitas -->
+  <section class="bg-slate-50 py-16 lg:py-24">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="text-center">
+        <p class="eyebrow text-sm font-bold uppercase tracking-widest text-brand-600">Fasilitas</p>
+        <h2 class="mt-3 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">Lingkungan Belajar yang Mendukung</h2>
+        <p class="mx-auto mt-4 max-w-2xl text-slate-600">Sarana dan prasarana lengkap untuk menunjang proses belajar mengajar dan pengembangan potensi siswa.</p>
+      </div>
+      <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="rounded-2xl border border-slate-200 border-t-2 border-t-brand-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
+          <span class="grid h-11 w-11 place-items-center rounded-xl bg-brand-50 text-brand-600"><svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.42A12 12 0 0119 17a12 12 0 01-7 2 12 12 0 01-7-2 12 12 0 01.84-6.42L12 14z"/></svg></span>
+          <h3 class="mt-5 font-bold text-slate-900">Ruang Kelas Digital</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-600">Setiap kelas dilengkapi proyektor dan koneksi internet berkecepatan tinggi.</p>
+        </div>
+        <div class="rounded-2xl border border-slate-200 border-t-2 border-t-brand-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
+          <span class="grid h-11 w-11 place-items-center rounded-xl bg-emerald-50 text-emerald-600"><svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg></span>
+          <h3 class="mt-5 font-bold text-slate-900">Laboratorium</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-600">Laboratorium praktik untuk kompetensi teknik, komputer, dan multimedia.</p>
+        </div>
+        <div class="rounded-2xl border border-slate-200 border-t-2 border-t-brand-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
+          <span class="grid h-11 w-11 place-items-center rounded-xl bg-amber-50 text-amber-600"><svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg></span>
+          <h3 class="mt-5 font-bold text-slate-900">Perpustakaan</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-600">Koleksi ribuan buku, jurnal, dan area belajar nyaman untuk mendalami ilmu.</p>
+        </div>
+        <div class="rounded-2xl border border-slate-200 border-t-2 border-t-brand-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
+          <span class="grid h-11 w-11 place-items-center rounded-xl bg-rose-50 text-rose-600"><svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg></span>
+          <h3 class="mt-5 font-bold text-slate-900">Ekstrakurikuler</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-600">Beragam pilihan kegiatan untuk mengembangkan minat, bakat, dan kepemimpinan.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Panduan / Alur -->
+  <section id="panduan" class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
+    <div class="text-center">
+      <p class="eyebrow text-sm font-bold uppercase tracking-widest text-brand-600">Panduan Pendaftaran</p>
+      <h2 class="mt-3 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">Alur Pendaftaran</h2>
+      <p class="mx-auto mt-4 max-w-2xl text-slate-600">Ikuti tahapan berikut untuk mengisi formulir dan menyelesaikan berkas pendaftaran.</p>
+    </div>
+    <div class="relative mt-14 grid gap-8 md:grid-cols-4">
+      <div class="absolute left-0 right-0 top-6 hidden h-0.5 bg-brand-100 md:block"></div>
+      <div class="relative text-center">
+        <div class="mx-auto grid h-12 w-12 place-items-center rounded-full border-4 border-white bg-brand-600 text-sm font-extrabold text-white shadow-md">1</div>
+        <h3 class="mt-5 font-bold text-slate-900">Isi Data Diri</h3>
+        <p class="mt-2 text-sm text-slate-600">Lengkapi identitas calon siswa sesuai dokumen resmi.</p>
+      </div>
+      <div class="relative text-center">
+        <div class="mx-auto grid h-12 w-12 place-items-center rounded-full border-4 border-white bg-brand-600 text-sm font-extrabold text-white shadow-md">2</div>
+        <h3 class="mt-5 font-bold text-slate-900">Pilih Kompetensi</h3>
+        <p class="mt-2 text-sm text-slate-600">Tentukan kompetensi keahlian dan isi data sekolah asal.</p>
+      </div>
+      <div class="relative text-center">
+        <div class="mx-auto grid h-12 w-12 place-items-center rounded-full border-4 border-white bg-brand-600 text-sm font-extrabold text-white shadow-md">3</div>
+        <h3 class="mt-5 font-bold text-slate-900">Unggah Berkas</h3>
+        <p class="mt-2 text-sm text-slate-600">Siapkan scan dokumen persyaratan dalam format PDF atau JPG.</p>
+      </div>
+      <div class="relative text-center">
+        <div class="mx-auto grid h-12 w-12 place-items-center rounded-full border-4 border-white bg-amber-400 text-sm font-extrabold text-slate-900 shadow-md">4</div>
+        <h3 class="mt-5 font-bold text-slate-900">Cek Status</h3>
+        <p class="mt-2 text-sm text-slate-600">Pantau verifikasi berkas dan hasil seleksi melalui portal.</p>
+      </div>
+    </div>
+    <div class="mt-12 text-center">
+      <a href="form-aksi.html" class="inline-flex items-center gap-2 rounded-xl bg-brand-600 px-6 py-3 text-sm font-bold text-white shadow-lg shadow-brand-600/25 transition hover:bg-brand-700">Mulai Pendaftaran <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M12.293 5.293a1 1 0 011.414 0l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-2.293-2.293a1 1 0 010-1.414z" clip-rule="evenodd"/></svg></a>
+    </div>
+  </section>
+
+  <!-- Pengumuman -->
+  <section id="pengumuman" class="bg-slate-50 py-16 lg:py-24">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p class="eyebrow text-sm font-bold uppercase tracking-widest text-brand-600">Informasi Terbaru</p>
+          <h2 class="mt-3 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">Pengumuman</h2>
+        </div>
+        <a href="katalog.html" class="text-sm font-semibold text-brand-600 hover:underline">Lihat semua pengumuman →</a>
+      </div>
+      <div class="mt-10 grid gap-6 md:grid-cols-3">
+        <article class="rounded-2xl border border-slate-200 border-t-2 border-t-brand-100 bg-white p-6 shadow-sm transition hover:shadow-md">
+          <span class="rounded-full bg-amber-100 px-2.5 py-1 text-[11px] font-bold text-amber-700">INFO</span>
+          <h3 class="mt-4 text-lg font-bold leading-snug text-slate-900">Verifikasi Berkas</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-600">Berkas yang dikirim akan diperiksa panitia. Statusnya dapat dipantau melalui portal pendaftar.</p>
+        </article>
+        <article class="rounded-2xl border border-slate-200 border-t-2 border-t-brand-100 bg-white p-6 shadow-sm transition hover:shadow-md">
+          <span class="rounded-full bg-brand-100 px-2.5 py-1 text-[11px] font-bold text-brand-700">KONTAK</span>
+          <h3 class="mt-4 text-lg font-bold leading-snug text-slate-900">Layanan Pendaftaran</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-600">Informasi pendaftaran dapat disampaikan ke telepon 022-7234285 atau email humas@smkn2bandung.sch.id.</p>
+        </article>
+        <article class="rounded-2xl border border-slate-200 border-t-2 border-t-brand-100 bg-white p-6 shadow-sm transition hover:shadow-md">
+          <span class="rounded-full bg-emerald-100 px-2.5 py-1 text-[11px] font-bold text-emerald-700">PROGRAM</span>
+          <h3 class="mt-4 text-lg font-bold leading-snug text-slate-900">Kompetensi Keahlian</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-600">Tujuh kompetensi keahlian tersedia untuk dipilih calon siswa. Lihat rincian pada halaman katalog.</p>
+          <a href="katalog.html" class="mt-4 inline-block text-sm font-semibold text-brand-600 hover:underline">Lihat kompetensi keahlian →</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+    <div class="relative overflow-hidden rounded-3xl bg-brand-900 px-6 py-12 text-center text-white sm:px-12">
+    <div class="hero-grid absolute inset-0"></div>
+      <div class="relative">
+        <h2 class="text-2xl font-extrabold sm:text-3xl">Isi Formulir Pendaftaran</h2>
+        <p class="mx-auto mt-3 max-w-xl text-blue-100">Formulir pendaftaran daring dapat diisi melalui portal ini. Pastikan data dan berkas sesuai sebelum dikirim.</p>
+        <a href="form-aksi.html" class="mt-7 inline-flex items-center gap-2 rounded-xl bg-amber-400 px-6 py-3 text-sm font-bold text-slate-900 shadow-lg transition hover:bg-amber-300">Lanjut ke Formulir <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M12.293 5.293a1 1 0 011.414 0l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-2.293-2.293a1 1 0 010-1.414z" clip-rule="evenodd"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-slate-900 text-slate-300">
+    <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+      <div class="grid gap-8 md:grid-cols-4">
+        <div class="md:col-span-2">
+          <div class="flex items-center gap-3">
+            <span class="grid h-10 w-10 place-items-center rounded-xl bg-brand-600 text-white"><svg class="h-6 w-6" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3L1 9l11 6 11-6-11-6zm-2.5 8.83v3.66c-2.38.42-4.2 1.85-5 3.51L12 21l7.5-5c-.8-1.66-2.62-3.09-5-3.51v-3.66L12 14.5l-2.5-2.67zM21 11v6h1v-6h-1z"/></svg></span>
+            <span><span class="block font-extrabold text-white">PPDB 2026</span><span class="block text-xs text-slate-400">SMK Negeri 2 Bandung</span></span>
+          </div>
+          <p class="mt-5 max-w-md text-sm leading-relaxed text-slate-400">Portal informasi dan pendaftaran siswa baru SMK Negeri 2 Bandung tahun ajaran 2026/2027.</p>
+        </div>
+        <div>
+          <h4 class="text-sm font-bold text-white">Tautan Cepat</h4>
+          <ul class="mt-4 space-y-2.5 text-sm">
+            <li><a href="index.html" class="hover:text-white">Beranda</a></li>
+            <li><a href="katalog.html" class="hover:text-white">Daftar Pendaftar</a></li>
+            <li><a href="form-aksi.html" class="hover:text-white">Formulir Pendaftaran</a></li>
+            <li><a href="login.html" class="hover:text-white">Portal Panitia</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-sm font-bold text-white">Kontak</h4>
+          <ul class="mt-4 space-y-2.5 text-sm text-slate-400">
+            <li>Jl. Ciliwung No. 4, Bandung</li>
+            <li>Email: humas@smkn2bandung.sch.id</li>
+            <li>Telepon: 022-7234285</li>
+            <li>Senin - Jumat pada jam kerja</li>
+          </ul>
+        </div>
+      </div>
+      <div class="mt-10 flex flex-wrap items-center justify-between gap-3 border-t border-slate-800 pt-6 text-xs text-slate-500">
+        <p>© 2026 SMK Negeri 2 Bandung. Seluruh hak dilindungi.</p>
+        <p>Dikelola oleh Panitia PPDB SMK Negeri 2 Bandung</p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

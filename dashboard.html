@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard Panitia — PPDB SMK Negeri 2 Bandung</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'] },
+          colors: {
+            brand: {
+              50:'#eff6ff',100:'#dbeafe',200:'#bfdbfe',300:'#93c5fd',400:'#60a5fa',
+              500:'#3b82f6',600:'#2563eb',700:'#1d4ed8',800:'#1e40af',900:'#1e3a8a',950:'#172554'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body class="bg-slate-50 font-sans text-slate-600 antialiased">
+
+  <div id="overlay" class="fixed inset-0 z-40 hidden bg-slate-900/50 lg:hidden"></div>
+
+  <!-- Sidebar -->
+  <aside id="sidebar" class="fixed inset-y-0 left-0 z-50 flex w-64 -translate-x-full flex-col bg-slate-900 text-slate-300 transition-transform duration-300 lg:translate-x-0">
+    <div class="flex h-16 items-center gap-3 border-b border-white/10 px-5">
+      <span class="grid h-9 w-9 place-items-center rounded-lg bg-brand-600 text-white"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3L1 9l11 6 11-6-11-6zm-2.5 8.83v3.66c-2.38.42-4.2 1.85-5 3.51L12 21l7.5-5c-.8-1.66-2.62-3.09-5-3.51v-3.66L12 14.5l-2.5-2.67zM21 11v6h1v-6h-1z"/></svg></span>
+      <span class="leading-tight"><span class="block text-sm font-extrabold text-white">PPDB 2026</span><span class="block text-[10px] text-slate-400">Portal Akademik</span></span>
+      <button type="button" id="tutupSidebar" class="ml-auto text-slate-400 lg:hidden"><svg class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"/></svg></button>
+    </div>
+    <nav class="flex-1 space-y-1 overflow-y-auto px-3 py-5">
+      <p class="px-3 pb-2 text-[10px] font-bold uppercase tracking-widest text-slate-500">Menu Utama</p>
+      <button type="button" class="nav-item aktif" data-panel="ringkasan"><svg class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path d="M2 10a8 8 0 018-8v8h8a8 8 0 11-16 0z"/><path d="M12 2.252A8.014 8.014 0 0117.748 8H12V2.252z"/></svg><span>Ringkasan</span></button>
+      <button type="button" class="nav-item" data-panel="pendaftar"><svg class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path d="M9 2a2 2 0 00-2 2v8a2 2 0 002 2h6a2 2 0 002-2V6.414A2 2 0 0016.414 5L14 2.586A2 2 0 0012.586 2H9z"/><path d="M3 7a2 2 0 00-2 2v8a2 2 0 002 2h6a2 2 0 002-2V10a2 2 0 00-2-2H3z"/></svg><span>Data Pendaftar</span></button>
+      <button type="button" class="nav-item" data-panel="verifikasi"><svg class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg><span>Verifikasi Berkas</span></button>
+      <button type="button" class="nav-item" data-panel="statistik"><svg class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path d="M2 11a1 1 0 011 1v5a1 1 0 11-2 0v-5a1 1 0 011-1zm5-4a1 1 0 011 1v9a1 1 0 11-2 0V8a1 1 0 011-1zm5-4a1 1 0 011 1v13a1 1 0 11-2 0V4a1 1 0 011-1zm5 6a1 1 0 011 1v7a1 1 0 11-2 0v-7a1 1 0 011-1z"/></svg><span>Statistik</span></button>
+      <button type="button" class="nav-item" data-panel="pengumuman"><svg class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M14.243 5.757a6 6 0 10-.986 9.284 1 1 0 111.087 1.678 8 8 0 11-1.868-11.744l.767.782zM15 8a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 01-1 1h-2a1 1 0 01-1-1V8zM4 3a1 1 0 00-1 1v12a1 1 0 001 1h6a1 1 0 001-1V4a1 1 0 00-1-1H4zm2 3a1 1 0 011-1h2a1 1 0 110 2H7a1 1 0 01-1-1zm0 4a1 1 0 011-1h2a1 1 0 110 2H7a1 1 0 01-1-1z" clip-rule="evenodd"/></svg><span>Pengumuman</span></button>
+      <p class="px-3 pb-2 pt-6 text-[10px] font-bold uppercase tracking-widest text-slate-500">Sistem</p>
+      <button type="button" class="nav-item" data-panel="pengaturan"><svg class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M11.49 3.17c-.38-1.56-2.6-1.56-2.98 0a1.532 1.532 0 01-2.286.948c-1.372-.836-2.942.734-2.106 2.106.54.886.061 2.042-.947 2.287-1.561.379-1.561 2.6 0 2.978a1.532 1.532 0 01.947 2.287c-.836 1.372.734 2.942 2.106 2.106a1.532 1.532 0 012.287.947c.379 1.561 2.6 1.561 2.978 0a1.533 1.533 0 012.287-.947c1.372.836 2.942-.734 2.106-2.106a1.533 1.533 0 01.947-2.287c1.561-.379 1.561-2.6 0-2.978a1.532 1.532 0 01-.947-2.287c.836-1.372-.734-2.942-2.106-2.106a1.532 1.532 0 01-2.287-.947zM10 13a3 3 0 100-6 3 3 0 000 6z" clip-rule="evenodd"/></svg><span>Pengaturan</span></button>
+    </nav>
+    <div class="border-t border-white/10 p-4">
+      <div class="flex items-center gap-3 rounded-xl bg-white/5 p-3">
+        <span class="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-amber-400 text-[11px] font-extrabold text-slate-900">PP</span>
+        <span class="min-w-0"><span class="block truncate text-sm font-semibold text-white">Panitia PPDB</span><span class="block truncate text-[11px] text-slate-400">SMK Negeri 2 Bandung</span></span>
+      </div>
+      <a href="login.html" class="mt-3 flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-400 transition hover:bg-white/5 hover:text-white"><svg class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M3 3a1 1 0 00-1 1v12a1 1 0 001 1h9a1 1 0 001-1v-1a1 1 0 10-2 0v-1H4V5h7v1a1 1 0 102 0V4a1 1 0 00-1-1H3zm11.707 4.293a1 1 0 00-1.414 1.414L15.586 10l-2.293 2.293a1 1 0 101.414 1.414l3-3a1 1 0 000-1.414l-3-3z" clip-rule="evenodd"/></svg><span>Keluar</span></a>
+    </div>
+  </aside>
+
+  <div class="lg:pl-64">
+    <!-- Topbar -->
+    <header class="sticky top-0 z-30 flex h-16 items-center gap-4 border-b border-slate-200 bg-white px-4 sm:px-6">
+      <button type="button" id="bukaSidebar" class="text-slate-500 lg:hidden"><svg class="h-6 w-6" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M3 5a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 5a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 5a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z" clip-rule="evenodd"/></svg></button>
+      <div class="hidden sm:block"><p class="text-xs text-slate-400">Dashboard / <span id="breadcrumb" class="font-semibold text-slate-600">Ringkasan</span></p></div>
+      <div class="relative ml-auto hidden w-full max-w-xs md:block">
+        <svg class="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clip-rule="evenodd"/></svg>
+        <input type="search" placeholder="Cari pendaftar..." class="w-full rounded-lg border border-slate-200 bg-slate-50 py-2 pl-9 pr-3 text-sm outline-none focus:border-brand-500 focus:bg-white focus:ring-2 focus:ring-brand-100" />
+      </div>
+      <button type="button" class="relative ml-auto grid h-9 w-9 place-items-center rounded-lg text-slate-500 hover:bg-slate-100 md:ml-0"><svg class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path d="M10 2a6 6 0 00-6 6v3.586l-1.707 1.707A1 1 0 003 14h14a1 1 0 00.707-1.707L16 11.586V8a6 6 0 00-6-6zm0 16a3 3 0 01-3-3h6a3 3 0 01-3 3z"/></svg></button>
+      <div class="flex items-center gap-2 border-l border-slate-200 pl-4"><span class="grid h-9 w-9 place-items-center rounded-full bg-amber-400 text-[11px] font-extrabold text-slate-900">PP</span><span class="hidden leading-tight sm:block"><span class="block text-xs font-bold text-slate-900">Panitia PPDB</span><span class="block text-[10px] text-slate-500">Administrator</span></span></div>
+    </header>
+
+    <main class="p-4 sm:p-6 lg:p-8">
+
+      <!-- Ringkasan -->
+      <section class="panel" data-halaman="ringkasan">
+        <div class="flex flex-wrap items-end justify-between gap-4">
+          <div><h1 class="text-2xl font-extrabold tracking-tight text-slate-900">Ringkasan Pendaftaran</h1><p class="mt-1 text-sm text-slate-500">Berikut situasi terbaru pendaftaran siswa baru tahun 2026.</p></div>
+          <div class="flex items-center gap-3"><span class="hidden text-xs text-slate-500 sm:block">Jumat, 27 November 2026</span><button type="button" class="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-600 shadow-sm hover:bg-slate-50"><svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm3.293-7.707a1 1 0 011.414 0L9 10.586V3a1 1 0 112 0v7.586l1.293-1.293a1 1 0 111.414 1.414l-3 3a1 1 0 01-1.414 0l-3-3a1 1 0 010-1.414z" clip-rule="evenodd"/></svg> Unduh Laporan</button></div>
+        </div>
+
+        <div class="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          <div class="rounded-2xl border border-slate-200 border-t-2 border-t-brand-100 bg-white p-5 shadow-sm transition hover:shadow-md"><div class="flex items-start justify-between"><div><p class="text-xs font-semibold text-slate-500">Total Pendaftar</p><p class="mt-2 text-3xl font-extrabold tracking-tight text-slate-900">0</p></div><span class="grid h-10 w-10 place-items-center rounded-xl bg-brand-50 text-brand-600"><svg class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path d="M9 6a3 3 0 11-6 0 3 3 0 016 0zM17 6a3 3 0 11-6 0 3 3 0 016 0zM12.93 17c.046-.327.07-.66.07-1a6.97 6.97 0 00-1.5-4.33A5 5 0 0119 16v1h-6.07zM6 11a5 5 0 015 5v1H1v-1a5 5 0 015-5z"/></svg></span></div><p class="mt-3 text-xs text-slate-400">Belum ada pendaftar masuk</p></div>
+          <div class="rounded-2xl border border-slate-200 border-t-2 border-t-brand-100 bg-white p-5 shadow-sm transition hover:shadow-md"><div class="flex items-start justify-between"><div><p class="text-xs font-semibold text-slate-500">Berkas Terverifikasi</p><p class="mt-2 text-3xl font-extrabold tracking-tight text-slate-900">0</p></div><span class="grid h-10 w-10 place-items-center rounded-xl bg-emerald-50 text-emerald-600"><svg class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg></span></div><p class="mt-3 text-xs text-slate-400">Belum ada berkas diverifikasi</p></div>
+          <div class="rounded-2xl border border-slate-200 border-t-2 border-t-brand-100 bg-white p-5 shadow-sm transition hover:shadow-md"><div class="flex items-start justify-between"><div><p class="text-xs font-semibold text-slate-500">Menunggu Verifikasi</p><p class="mt-2 text-3xl font-extrabold tracking-tight text-slate-900">0</p></div><span class="grid h-10 w-10 place-items-center rounded-xl bg-amber-50 text-amber-600"><svg class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd"/></svg></span></div><p class="mt-3 text-xs text-slate-400">Tidak ada antrean berkas</p></div>
+          <div class="rounded-2xl border border-slate-200 border-t-2 border-t-brand-100 bg-white p-5 shadow-sm transition hover:shadow-md"><div class="flex items-start justify-between"><div><p class="text-xs font-semibold text-slate-500">Berkas Ditolak</p><p class="mt-2 text-3xl font-extrabold tracking-tight text-slate-900">0</p></div><span class="grid h-10 w-10 place-items-center rounded-xl bg-rose-50 text-rose-600"><svg class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"/></svg></span></div><p class="mt-3 text-xs text-slate-400">Belum ada penolakan</p></div>
+        </div>
+
+        <div class="mt-6 grid gap-6 xl:grid-cols-2">
+          <div class="rounded-2xl border border-slate-200 border-t-2 border-t-brand-100 bg-white p-6 shadow-sm">
+            <h2 class="text-sm font-bold text-slate-900">Pendaftar per Kompetensi Keahlian</h2><p class="mt-1 text-xs text-slate-500">Distribusi pilihan kompetensi keahlian tahun 2026</p>
+            <div class="grid h-56 place-items-center text-center"><div><span class="mx-auto grid h-12 w-12 place-items-center rounded-xl bg-slate-100 text-slate-400"><svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path stroke-linecap="round" stroke-linejoin="round" d="M4 20V10m8 10V4m8 16v-7"/></svg></span><p class="mt-3 text-sm font-bold text-slate-900">Belum ada data kompetensi</p><p class="mt-1 text-xs text-slate-500">Grafik akan tampil setelah pendaftar mengisi formulir.</p></div></div>
+          </div>
+          <div class="rounded-2xl border border-slate-200 border-t-2 border-t-brand-100 bg-white p-6 shadow-sm">
+            <h2 class="text-sm font-bold text-slate-900">Tren Pendaftaran</h2><p class="mt-1 text-xs text-slate-500">Jumlah pendaftar selama 6 bulan terakhir</p>
+            <div class="grid h-56 place-items-center text-center"><div><span class="mx-auto grid h-12 w-12 place-items-center rounded-xl bg-slate-100 text-slate-400"><svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path stroke-linecap="round" stroke-linejoin="round" d="M3 20h18M6 17v-5m6 5V7m6 10v-8"/></svg></span><p class="mt-3 text-sm font-bold text-slate-900">Belum ada tren pendaftaran</p><p class="mt-1 text-xs text-slate-500">Data akan diperbarui otomatis saat pendaftaran berjalan.</p></div></div>
+          </div>
+        </div>
+
+        <div class="mt-6 grid gap-6 xl:grid-cols-[1fr_320px]">
+          <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+            <div class="flex items-center justify-between border-b border-slate-200 px-6 py-4"><div><h2 class="text-sm font-bold text-slate-900">Pendaftar Terbaru</h2><p class="mt-1 text-xs text-slate-500">Belum ada pendaftaran masuk</p></div><button type="button" class="pindah text-xs font-semibold text-brand-600 hover:underline" data-tujuan="pendaftar">Lihat semua →</button></div>
+            <div class="grid h-64 place-items-center px-6 text-center"><div><span class="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-slate-100 text-slate-400"><svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path stroke-linecap="round" stroke-linejoin="round" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4"/></svg></span><p class="mt-4 text-sm font-bold text-slate-900">Belum ada pendaftar</p><p class="mx-auto mt-1 max-w-xs text-xs text-slate-500">Data pendaftar akan muncul di tabel ini setelah formulir dikirim.</p></div></div>
+          </div>
+          <div class="space-y-6">
+            <div class="rounded-2xl border border-slate-200 border-t-2 border-t-brand-100 bg-white p-6 shadow-sm">
+              <div class="flex items-center justify-between"><span class="rounded-full bg-amber-100 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-amber-700">Pengumuman</span><svg class="h-5 w-5 text-slate-400" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M14.243 5.757a6 6 0 10-.986 9.284 1 1 0 111.087 1.678 8 8 0 11-1.868-11.744l.767.782z" clip-rule="evenodd"/></svg></div>
+              <h3 class="mt-4 text-lg font-extrabold leading-snug text-slate-900">Pengumuman PPDB</h3>
+              <p class="mt-2 text-xs leading-relaxed text-slate-500">Pastikan data pendaftar telah diverifikasi sebelum pengumuman diterbitkan.</p>
+              <button type="button" class="pindah mt-5 w-full rounded-lg bg-brand-600 px-4 py-2.5 text-sm font-bold text-white transition hover:bg-brand-700" data-tujuan="pengumuman">Kelola Pengumuman →</button>
+            </div>
+            <div class="rounded-2xl border border-slate-200 border-t-2 border-t-brand-100 bg-white p-6 shadow-sm">
+              <h3 class="text-sm font-bold text-slate-900">Kompetensi Keahlian</h3>
+              <div class="mt-4 flex items-end justify-between"><span class="text-3xl font-extrabold text-slate-900">7</span><span class="text-xs text-slate-500">program</span></div>
+              <p class="mt-3 text-xs text-slate-500">Daftar program tersedia pada halaman katalog.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Data Pendaftar -->
+      <section class="panel hidden" data-halaman="pendaftar">
+        <div class="flex flex-wrap items-end justify-between gap-4"><div><h1 class="text-2xl font-extrabold tracking-tight text-slate-900">Data Pendaftar</h1><p class="mt-1 text-sm text-slate-500">Kelola seluruh data calon siswa yang telah mendaftar.</p></div><button type="button" class="rounded-lg bg-brand-600 px-4 py-2 text-sm font-bold text-white shadow-sm hover:bg-brand-700">+ Tambah Pendaftar</button></div>
+        <div class="mt-6 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+          <div class="flex flex-wrap items-center gap-3 border-b border-slate-200 p-4">
+            <div class="relative min-w-[220px] flex-1"><svg class="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clip-rule="evenodd"/></svg><input type="search" placeholder="Cari nama atau nomor pendaftaran..." class="w-full rounded-lg border border-slate-200 bg-slate-50 py-2.5 pl-9 pr-3 text-sm outline-none focus:border-brand-500 focus:bg-white focus:ring-2 focus:ring-brand-100" /></div>
+            <select class="rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm font-medium text-slate-600 outline-none focus:border-brand-500"><option>Semua Status</option><option>Terverifikasi</option><option>Menunggu</option><option>Ditolak</option></select>
+            <button type="button" class="rounded-lg border border-slate-200 px-3 py-2.5 text-sm font-semibold text-slate-600 hover:bg-slate-50">Ekspor Excel</button>
+          </div>
+          <div class="grid h-80 place-items-center px-6 text-center"><div><span class="mx-auto grid h-16 w-16 place-items-center rounded-2xl bg-slate-100 text-slate-400"><svg class="h-8 w-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path stroke-linecap="round" stroke-linejoin="round" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4"/></svg></span><h2 class="mt-5 text-base font-bold text-slate-900">Belum ada data pendaftar</h2><p class="mx-auto mt-2 max-w-sm text-sm text-slate-500">Tabel ini akan terisi otomatis ketika calon siswa mengirimkan formulir pendaftaran online.</p><a href="form-aksi.html" class="mt-5 inline-flex rounded-lg bg-brand-600 px-4 py-2 text-xs font-bold text-white hover:bg-brand-700">Lihat Formulir Pendaftaran</a></div></div>
+          <div class="flex items-center justify-between border-t border-slate-200 px-5 py-4 text-xs text-slate-500"><p>Menampilkan 0 dari 0 pendaftar</p><div class="flex gap-1.5"><button class="rounded-lg border border-slate-200 px-3 py-1.5 text-slate-300" disabled>Sebelumnya</button><button class="rounded-lg bg-brand-600 px-3 py-1.5 font-bold text-white">1</button><button class="rounded-lg border border-slate-200 px-3 py-1.5 text-slate-300" disabled>Berikutnya</button></div></div>
+        </div>
+      </section>
+
+      <!-- Verifikasi -->
+      <section class="panel hidden" data-halaman="verifikasi">
+        <div class="flex flex-wrap items-end justify-between gap-4"><div><h1 class="text-2xl font-extrabold tracking-tight text-slate-900">Verifikasi Berkas</h1><p class="mt-1 text-sm text-slate-500">Periksa kelengkapan dokumen pendaftar dan ambil keputusan.</p></div><span class="rounded-full bg-slate-100 px-3 py-1.5 text-xs font-bold text-slate-500">0 berkas menunggu</span></div>
+        <div class="mt-6 rounded-2xl border border-slate-200 bg-white shadow-sm">
+          <div class="flex gap-1 border-b border-slate-200 px-4 pt-4">
+            <button type="button" class="border-b-2 border-brand-600 px-4 py-2.5 text-sm font-bold text-brand-600">Menunggu <span class="ml-1 rounded-full bg-slate-100 px-1.5 py-0.5 text-[10px]">0</span></button>
+            <button type="button" class="border-b-2 border-transparent px-4 py-2.5 text-sm font-semibold text-slate-500">Selesai <span class="ml-1 rounded-full bg-slate-100 px-1.5 py-0.5 text-[10px]">0</span></button>
+          </div>
+          <div class="grid h-80 place-items-center px-6 text-center"><div><span class="mx-auto grid h-16 w-16 place-items-center rounded-2xl bg-emerald-50 text-emerald-500"><svg class="h-8 w-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></span><h2 class="mt-5 text-base font-bold text-slate-900">Semua berkas sudah tertangani</h2><p class="mx-auto mt-2 max-w-sm text-sm text-slate-500">Belum ada dokumen pendaftar yang perlu diverifikasi saat ini.</p></div></div>
+        </div>
+      </section>
+
+      <!-- Statistik -->
+      <section class="panel hidden" data-halaman="statistik">
+        <div class="flex flex-wrap items-end justify-between gap-4"><div><h1 class="text-2xl font-extrabold tracking-tight text-slate-900">Statistik Pendaftar</h1><p class="mt-1 text-sm text-slate-500">Analisis data pendaftaran PPDB tahun ajaran 2026/2027.</p></div><select class="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-slate-600"><option>Tahun 2026</option><option>Tahun 2025</option></select></div>
+        <div class="mt-6 grid gap-4 sm:grid-cols-3">
+          <div class="rounded-2xl border border-slate-200 bg-white p-5"><p class="text-xs font-semibold text-slate-500">Rata-rata Nilai Rapor</p><p class="mt-2 text-3xl font-extrabold text-slate-900">-</p><p class="mt-2 text-xs text-slate-400">Belum ada data nilai</p></div>
+          <div class="rounded-2xl border border-slate-200 bg-white p-5"><p class="text-xs font-semibold text-slate-500">Komposisi Jenis Kelamin</p><p class="mt-2 text-3xl font-extrabold text-slate-900">-</p><p class="mt-2 text-xs text-slate-400">Belum ada data pendaftar</p></div>
+          <div class="rounded-2xl border border-slate-200 bg-white p-5"><p class="text-xs font-semibold text-slate-500">Tingkat Verifikasi</p><p class="mt-2 text-3xl font-extrabold text-slate-900">0%</p><p class="mt-2 text-xs text-slate-400">0 dari 0 berkas</p></div>
+        </div>
+        <div class="mt-6 grid gap-6 xl:grid-cols-2">
+          <div class="rounded-2xl border border-slate-200 bg-white p-6"><h2 class="text-sm font-bold text-slate-900">Pendaftaran per Bulan</h2><p class="mt-1 text-xs text-slate-500">Akumulasi pendaftar dari Juni hingga November</p><div class="grid h-56 place-items-center text-center"><p class="text-sm text-slate-400">Belum ada data untuk ditampilkan</p></div></div>
+          <div class="rounded-2xl border border-slate-200 bg-white p-6"><h2 class="text-sm font-bold text-slate-900">Komposisi Pendaftar</h2><p class="mt-1 text-xs text-slate-500">Berdasarkan jenis kelamin</p><div class="grid h-56 place-items-center text-center"><p class="text-sm text-slate-400">Belum ada data untuk ditampilkan</p></div></div>
+        </div>
+        <div class="mt-6 rounded-2xl border border-slate-200 bg-white p-6"><h2 class="text-sm font-bold text-slate-900">Asal Sekolah Teratas</h2><p class="mt-1 text-xs text-slate-500">Lima sekolah dengan pendaftar terbanyak</p><div class="grid h-48 place-items-center text-center"><p class="text-sm text-slate-400">Belum ada data untuk ditampilkan</p></div></div>
+      </section>
+
+      <!-- Pengumuman -->
+      <section class="panel hidden" data-halaman="pengumuman">
+        <div><h1 class="text-2xl font-extrabold tracking-tight text-slate-900">Pengumuman</h1><p class="mt-1 text-sm text-slate-500">Kelola informasi dan terbitkan hasil seleksi pendaftaran.</p></div>
+        <div class="mt-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+          <div class="flex flex-wrap items-start justify-between gap-4">
+            <div><span id="statusTerbit" class="inline-flex items-center gap-2 rounded-full bg-amber-100 px-3 py-1 text-[11px] font-bold text-amber-700"><span class="h-1.5 w-1.5 rounded-full bg-amber-600"></span> DRAFT</span><h2 class="mt-4 text-xl font-extrabold text-slate-900">Pengumuman Hasil Seleksi PPDB 2026</h2><p class="mt-2 max-w-2xl text-sm text-slate-500">Pastikan seluruh data pendaftar telah diverifikasi sebelum pengumuman diterbitkan.</p></div>
+            <button type="button" id="btnTerbit" class="rounded-lg bg-brand-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-brand-700">Terbitkan Pengumuman</button>
+          </div>
+          <div class="mt-6 grid gap-3 sm:grid-cols-3"><div class="rounded-xl bg-slate-50 p-4"><p class="text-xs text-slate-500">Lulus</p><p class="mt-1 text-2xl font-extrabold text-slate-900">0</p></div><div class="rounded-xl bg-slate-50 p-4"><p class="text-xs text-slate-500">Tidak Lulus</p><p class="mt-1 text-2xl font-extrabold text-slate-900">0</p></div><div class="rounded-xl bg-slate-50 p-4"><p class="text-xs text-slate-500">Cadangan</p><p class="mt-1 text-2xl font-extrabold text-slate-900">0</p></div></div>
+        </div>
+        <div class="mt-6 grid gap-6 xl:grid-cols-[1fr_340px]">
+          <form id="formPengumuman" class="rounded-2xl border border-slate-200 border-t-2 border-t-brand-100 bg-white p-6 shadow-sm">
+            <h2 class="text-sm font-bold text-slate-900">Buat Pengumuman Baru</h2>
+            <p class="mt-1 text-xs text-slate-500">Isi detail informasi yang akan ditampilkan pada portal pendaftar.</p>
+            <div class="mt-5 space-y-4">
+              <div><label class="block text-xs font-semibold text-slate-700">Judul Pengumuman</label><input id="judulPengumuman" type="text" placeholder="Contoh: Jadwal Pengumuman Kelulusan" class="mt-2 w-full rounded-lg border border-slate-200 px-3.5 py-2.5 text-sm outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-100" /></div>
+              <div><label class="block text-xs font-semibold text-slate-700">Kategori</label><select class="mt-2 w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-sm outline-none focus:border-brand-500"><option>Penting</option><option>Info</option><option>Prestasi</option><option>Hasil Seleksi</option></select></div>
+              <div><label class="block text-xs font-semibold text-slate-700">Isi Pengumuman</label><textarea id="isiPengumuman" rows="5" placeholder="Tuliskan informasi lengkap untuk pendaftar..." class="mt-2 w-full resize-none rounded-lg border border-slate-200 px-3.5 py-2.5 text-sm outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-100"></textarea></div>
+            </div>
+            <div class="mt-5 flex flex-wrap gap-3"><button type="button" id="simpanDraft" class="rounded-lg border border-slate-200 px-5 py-2.5 text-sm font-semibold text-slate-600 hover:bg-slate-50">Simpan Draft</button><button type="submit" class="rounded-lg bg-brand-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-brand-700">Terbitkan</button></div>
+          </form>
+          <div class="rounded-2xl border border-slate-200 border-t-2 border-t-brand-100 bg-white p-6 shadow-sm"><h2 class="text-sm font-bold text-slate-900">Riwayat Pengumuman</h2><div class="mt-5 space-y-4">
+            <article class="rounded-xl border border-slate-200 p-4"><div class="flex items-center justify-between"><span class="rounded-full bg-amber-100 px-2 py-1 text-[10px] font-bold text-amber-700">PANDUAN</span><span class="text-[10px] text-slate-400">PPDB 2026</span></div><h3 class="mt-3 text-sm font-bold text-slate-900">Pedoman Pengisian Formulir</h3><p class="mt-1 line-clamp-2 text-xs text-slate-500">Pastikan NISN, NIK, dan data orang tua diisi sesuai dokumen resmi.</p><div class="mt-3 flex gap-3 text-[11px] font-bold text-brand-600"><button type="button">Ubah</button><button type="button" class="text-rose-600">Hapus</button></div></article>
+            <article class="rounded-xl border border-slate-200 p-4"><div class="flex items-center justify-between"><span class="rounded-full bg-brand-100 px-2 py-1 text-[10px] font-bold text-brand-700">INFO</span><span class="text-[10px] text-slate-400">PPDB 2026</span></div><h3 class="mt-3 text-sm font-bold text-slate-900">Kontak Layanan PPDB</h3><p class="mt-1 line-clamp-2 text-xs text-slate-500">Informasi dapat disampaikan ke 022-7234285 atau humas@smkn2bandung.sch.id.</p><div class="mt-3 flex gap-3 text-[11px] font-bold text-brand-600"><button type="button">Ubah</button><button type="button" class="text-rose-600">Hapus</button></div></article>
+            <article class="rounded-xl border border-slate-200 p-4"><div class="flex items-center justify-between"><span class="rounded-full bg-emerald-100 px-2 py-1 text-[10px] font-bold text-emerald-700">PROGRAM</span><span class="text-[10px] text-slate-400">PPDB 2026</span></div><h3 class="mt-3 text-sm font-bold text-slate-900">Kompetensi Keahlian</h3><p class="mt-1 line-clamp-2 text-xs text-slate-500">Tujuh kompetensi keahlian tersedia untuk pilihan pendaftar.</p><div class="mt-3 flex gap-3 text-[11px] font-bold text-brand-600"><button type="button">Ubah</button><button type="button" class="text-rose-600">Hapus</button></div></article>
+          </div></div>
+        </div>
+      </section>
+
+      <!-- Pengaturan -->
+      <section class="panel hidden" data-halaman="pengaturan">
+        <div><h1 class="text-2xl font-extrabold tracking-tight text-slate-900">Pengaturan Sistem</h1><p class="mt-1 text-sm text-slate-500">Atur preferensi akun dan konfigurasi portal panitia.</p></div>
+        <div class="mt-6 max-w-2xl rounded-2xl border border-slate-200 bg-white p-6 space-y-5 shadow-sm">
+          <div><label class="block text-xs font-semibold text-slate-700">Nama Panitia</label><input type="text" value="Panitia PPDB SMK Negeri 2 Bandung" class="mt-2 w-full rounded-lg border border-slate-200 px-3.5 py-2.5 text-sm outline-none focus:border-brand-500" /></div>
+          <div><label class="block text-xs font-semibold text-slate-700">Email</label><input type="email" value="humas@smkn2bandung.sch.id" class="mt-2 w-full rounded-lg border border-slate-200 px-3.5 py-2.5 text-sm outline-none focus:border-brand-500" /></div>
+          <div><label class="block text-xs font-semibold text-slate-700">Periode Pendaftaran</label><input type="text" value="Tahun ajaran 2026/2027" class="mt-2 w-full rounded-lg border border-slate-200 px-3.5 py-2.5 text-sm outline-none focus:border-brand-500" /></div>
+          <button type="button" id="simpanPengaturan" class="rounded-lg bg-brand-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-brand-700">Simpan Perubahan</button>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <div id="toast" class="fixed bottom-6 right-6 z-[60] hidden max-w-sm items-center gap-3 rounded-xl bg-slate-900 px-5 py-4 text-sm font-semibold text-white shadow-2xl"><span class="grid h-7 w-7 place-items-center rounded-full bg-emerald-500"><svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg></span><span id="teksToast">Berhasil</span></div>
+
+  <style type="text/tailwindcss">
+    @layer components {
+      .nav-item { @apply flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm font-medium text-slate-400 transition hover:bg-white/5 hover:text-white; }
+      .nav-item.aktif { @apply bg-brand-600 font-semibold text-white shadow-lg shadow-brand-950/40; }
+    }
+  </style>
+
+  <script>
+    const panels = Array.from(document.querySelectorAll('.panel'));
+    const navItems = Array.from(document.querySelectorAll('.nav-item'));
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('overlay');
+    const toast = document.getElementById('toast');
+    const namaPanel = { ringkasan:'Ringkasan', pendaftar:'Data Pendaftar', verifikasi:'Verifikasi Berkas', statistik:'Statistik', pengumuman:'Pengumuman', pengaturan:'Pengaturan' };
+
+    function tutupSidebar() { sidebar.classList.add('-translate-x-full'); overlay.classList.add('hidden'); }
+    document.getElementById('bukaSidebar').addEventListener('click', function () { sidebar.classList.remove('-translate-x-full'); overlay.classList.remove('hidden'); });
+    document.getElementById('tutupSidebar').addEventListener('click', tutupSidebar);
+    overlay.addEventListener('click', tutupSidebar);
+
+    function bukaPanel(id) {
+      panels.forEach(function (p) { if (p.dataset.halaman === id) p.classList.remove('hidden'); else p.classList.add('hidden'); });
+      navItems.forEach(function (n) { n.classList.toggle('aktif', n.dataset.panel === id); });
+      document.getElementById('breadcrumb').textContent = namaPanel[id];
+      if (window.innerWidth < 1024) tutupSidebar();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    navItems.forEach(function (n) { n.addEventListener('click', function () { bukaPanel(n.dataset.panel); }); });
+    document.querySelectorAll('.pindah').forEach(function (b) { b.addEventListener('click', function () { bukaPanel(b.dataset.tujuan); }); });
+
+    function notifikasi(teks) {
+      document.getElementById('teksToast').textContent = teks;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      setTimeout(function () { toast.classList.add('hidden'); toast.classList.remove('flex'); }, 3200);
+    }
+
+    let diterbitkan = false;
+    document.getElementById('btnTerbit').addEventListener('click', function () {
+      diterbitkan = !diterbitkan;
+      const status = document.getElementById('statusTerbit');
+      const tombol = document.getElementById('btnTerbit');
+      status.innerHTML = diterbitkan
+        ? '<span class="h-1.5 w-1.5 rounded-full bg-emerald-600"></span> DITERBITKAN'
+        : '<span class="h-1.5 w-1.5 rounded-full bg-amber-600"></span> DRAFT';
+      status.className = 'inline-flex items-center gap-2 rounded-full px-3 py-1 text-[11px] font-bold ' + (diterbitkan ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700');
+      tombol.textContent = diterbitkan ? 'Tarik Pengumuman' : 'Terbitkan Pengumuman';
+      notifikasi(diterbitkan ? 'Pengumuman hasil seleksi berhasil diterbitkan.' : 'Pengumuman kembali ke status draft.');
+    });
+
+    document.getElementById('formPengumuman').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const judul = document.getElementById('judulPengumuman').value.trim();
+      const isi = document.getElementById('isiPengumuman').value.trim();
+      if (!judul || !isi) { notifikasi('Judul dan isi pengumuman wajib diisi.'); return; }
+      notifikasi('Pengumuman "' + judul + '" berhasil diterbitkan.');
+      e.target.reset();
+    });
+    document.getElementById('simpanDraft').addEventListener('click', function () { notifikasi('Draft pengumuman berhasil disimpan.'); });
+    document.getElementById('simpanPengaturan').addEventListener('click', function () { notifikasi('Pengaturan berhasil disimpan.'); });
+  </script>
+</body>
+</html>

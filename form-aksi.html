@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Formulir Pendaftaran — PPDB SMK Negeri 2 Bandung</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'] },
+          colors: {
+            brand: {
+              50:'#eff6ff',100:'#dbeafe',200:'#bfdbfe',300:'#93c5fd',400:'#60a5fa',
+              500:'#3b82f6',600:'#2563eb',700:'#1d4ed8',800:'#1e40af',900:'#1e3a8a',950:'#172554'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body class="bg-slate-50 font-sans text-slate-600 antialiased">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-50 border-b border-slate-200 bg-white/90 backdrop-blur-md">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex h-16 items-center justify-between">
+        <a href="index.html" class="flex items-center gap-3">
+          <span class="grid h-10 w-10 place-items-center rounded-xl bg-brand-600 text-white shadow-lg shadow-brand-600/25"><svg class="h-6 w-6" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3L1 9l11 6 11-6-11-6zm-2.5 8.83v3.66c-2.38.42-4.2 1.85-5 3.51L12 21l7.5-5c-.8-1.66-2.62-3.09-5-3.51v-3.66L12 14.5l-2.5-2.67zM21 11v6h1v-6h-1z"/></svg></span>
+          <span class="leading-tight"><span class="block text-base font-extrabold tracking-tight text-slate-900">PPDB <span class="text-brand-600">2026</span></span><span class="block text-[11px] font-medium text-slate-500">SMK Negeri 2 Bandung</span></span>
+        </a>
+        <nav class="hidden items-center gap-8 text-sm font-semibold text-slate-600 md:flex">
+          <a href="index.html" class="transition hover:text-brand-600">Beranda</a>
+          <a href="katalog.html" class="transition hover:text-brand-600">Pendaftar</a>
+          <a href="index.html#panduan" class="transition hover:text-brand-600">Panduan</a>
+          <a href="index.html#pengumuman" class="transition hover:text-brand-600">Pengumuman</a>
+        </nav>
+        <div class="flex items-center gap-3">
+          <a href="login.html" class="hidden rounded-lg px-3 py-2 text-sm font-semibold text-slate-600 transition hover:bg-slate-100 hover:text-brand-600 sm:inline-flex">Login Panitia</a>
+          <span class="rounded-lg bg-brand-50 px-3 py-2 text-xs font-bold text-brand-700">Formulir PPDB 2026</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Banner -->
+  <section class="relative overflow-hidden bg-brand-900 text-white">
+    <div class="absolute inset-0 bg-gradient-to-r from-brand-900 to-brand-700"></div>
+    <div class="absolute -right-16 -top-24 h-64 w-64 rounded-full bg-brand-400/20 blur-3xl"></div>
+    <div class="relative mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <nav class="flex items-center gap-2 text-xs font-medium text-blue-200"><a href="index.html" class="hover:text-white">Beranda</a><span>/</span><span class="text-white">Formulir Pendaftaran</span></nav>
+          <h1 class="mt-3 text-2xl font-extrabold tracking-tight sm:text-3xl">Formulir Pendaftaran Online</h1>
+          <p class="mt-2 max-w-2xl text-sm text-blue-100">Lengkapi data berikut secara bertahap. Data yang telah diisi tersimpan otomatis pada perangkat Anda selama halaman ini terbuka.</p>
+        </div>
+        <div class="rounded-xl border border-white/15 bg-white/10 px-4 py-3">
+          <p class="text-[11px] font-semibold uppercase tracking-wide text-blue-200">Periode Pendaftaran</p>
+          <p class="text-base font-extrabold text-amber-300">Tahun ajaran 2026/2027</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+    <div class="grid gap-8 lg:grid-cols-[280px_1fr]">
+
+      <!-- Stepper -->
+      <aside class="lg:sticky lg:top-24 lg:self-start">
+        <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+          <h2 class="text-xs font-bold uppercase tracking-widest text-slate-400">Progres Pendaftaran</h2>
+          <div class="mt-5 space-y-1" id="stepper">
+            <button type="button" class="langkah flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left transition" data-step="0">
+              <span class="nomor grid h-8 w-8 shrink-0 place-items-center rounded-full bg-brand-600 text-xs font-bold text-white">1</span>
+              <span><span class="block text-sm font-bold text-slate-900">Data Diri</span><span class="block text-[11px] text-slate-400">Identitas calon siswa</span></span>
+            </button>
+            <button type="button" class="langkah flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left transition" data-step="1">
+              <span class="nomor grid h-8 w-8 shrink-0 place-items-center rounded-full bg-slate-200 text-xs font-bold text-slate-500">2</span>
+              <span><span class="block text-sm font-bold text-slate-900">Sekolah Asal</span><span class="block text-[11px] text-slate-400">Riwayat pendidikan</span></span>
+            </button>
+            <button type="button" class="langkah flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left transition" data-step="2">
+              <span class="nomor grid h-8 w-8 shrink-0 place-items-center rounded-full bg-slate-200 text-xs font-bold text-slate-500">3</span>
+              <span><span class="block text-sm font-bold text-slate-900">Data Orang Tua</span><span class="block text-[11px] text-slate-400">Wali & kontak darurat</span></span>
+            </button>
+            <button type="button" class="langkah flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left transition" data-step="3">
+              <span class="nomor grid h-8 w-8 shrink-0 place-items-center rounded-full bg-slate-200 text-xs font-bold text-slate-500">4</span>
+              <span><span class="block text-sm font-bold text-slate-900">Unggah Berkas</span><span class="block text-[11px] text-slate-400">Dokumen persyaratan</span></span>
+            </button>
+            <button type="button" class="langkah flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left transition" data-step="4">
+              <span class="nomor grid h-8 w-8 shrink-0 place-items-center rounded-full bg-slate-200 text-xs font-bold text-slate-500">5</span>
+              <span><span class="block text-sm font-bold text-slate-900">Review & Kirim</span><span class="block text-[11px] text-slate-400">Periksa sebelum submit</span></span>
+            </button>
+          </div>
+          <div class="mt-5 border-t border-slate-100 pt-5">
+            <div class="flex justify-between text-xs font-semibold"><span class="text-slate-500">Progres</span><span id="persentase" class="text-brand-600">20%</span></div>
+            <div class="mt-2 h-2 overflow-hidden rounded-full bg-slate-100"><div id="progressBar" class="h-full w-1/5 rounded-full bg-brand-600 transition-all duration-300"></div></div>
+          </div>
+        </div>
+        <div class="mt-5 rounded-2xl border border-amber-200 bg-amber-50 p-5">
+          <div class="flex items-center gap-2"><svg class="h-5 w-5 text-amber-600" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"/></svg><h3 class="text-sm font-bold text-amber-900">Butuh bantuan?</h3></div>
+          <p class="mt-2 text-xs leading-relaxed text-amber-800">Hubungi panitia PPDB di <b>022-7234285</b> atau melalui email <b>humas@smkn2bandung.sch.id</b>.</p>
+        </div>
+      </aside>
+
+      <!-- Form -->
+      <div class="rounded-2xl border border-slate-200 bg-white shadow-sm">
+        <div class="flex items-center justify-between border-b border-slate-200 px-6 py-5">
+          <div><p class="text-xs font-semibold uppercase tracking-wide text-brand-600">Langkah <span id="langkahSekarang">1</span> dari 5</p><h2 id="judulLangkah" class="mt-1 text-lg font-extrabold text-slate-900">Data Diri Calon Siswa</h2></div>
+          <span class="hidden h-11 w-11 place-items-center rounded-xl bg-brand-50 text-brand-600 sm:grid"><svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg></span>
+        </div>
+
+        <p id="pesanError" class="hidden mx-6 mt-5 rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-medium text-rose-700"></p>
+
+        <form id="formPendaftaran" class="p-6 sm:p-8" novalidate>
+
+          <!-- Step 1 -->
+          <section class="panel" data-panel="0">
+            <p class="mb-6 text-sm text-slate-500">Isikan identitas sesuai dengan data pada kartu keluarga dan akta kelahiran.</p>
+            <div class="grid gap-5 sm:grid-cols-2">
+              <div class="sm:col-span-2"><label for="nama" class="label">Nama Lengkap <span class="text-rose-500">*</span></label><input id="nama" name="nama" type="text" required placeholder="Masukkan nama sesuai akta kelahiran" class="field" /></div>
+              <div><label for="nisn" class="label">NISN <span class="text-rose-500">*</span></label><input id="nisn" name="nisn" type="text" inputmode="numeric" required maxlength="10" placeholder="10 digit NISN" class="field" /></div>
+              <div><label for="nik" class="label">NIK <span class="text-rose-500">*</span></label><input id="nik" name="nik" type="text" inputmode="numeric" required maxlength="16" placeholder="16 digit NIK" class="field" /></div>
+              <div><label for="tempatLahir" class="label">Tempat Lahir <span class="text-rose-500">*</span></label><input id="tempatLahir" name="tempatLahir" type="text" required placeholder="Kota kelahiran" class="field" /></div>
+              <div><label for="tanggalLahir" class="label">Tanggal Lahir <span class="text-rose-500">*</span></label><input id="tanggalLahir" name="tanggalLahir" type="date" required class="field" /></div>
+              <div>
+                <label class="label">Jenis Kelamin <span class="text-rose-500">*</span></label>
+                <div class="mt-2 flex flex-wrap gap-3">
+                  <label class="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-slate-200 px-4 py-2.5 text-sm font-medium text-slate-600 has-[:checked]:border-brand-500 has-[:checked]:bg-brand-50 has-[:checked]:text-brand-700"><input type="radio" name="jenisKelamin" value="Laki-laki" required class="h-4 w-4 accent-brand-600" /> Laki-laki</label>
+                  <label class="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-slate-200 px-4 py-2.5 text-sm font-medium text-slate-600 has-[:checked]:border-brand-500 has-[:checked]:bg-brand-50 has-[:checked]:text-brand-700"><input type="radio" name="jenisKelamin" value="Perempuan" class="h-4 w-4 accent-brand-600" /> Perempuan</label>
+                </div>
+              </div>
+              <div><label for="agama" class="label">Agama <span class="text-rose-500">*</span></label><select id="agama" name="agama" required class="field"><option value="">Pilih agama</option><option>Islam</option><option>Kristen</option><option>Katolik</option><option>Hindu</option><option>Buddha</option><option>Konghucu</option></select></div>
+              <div class="sm:col-span-2"><label for="alamat" class="label">Alamat Lengkap <span class="text-rose-500">*</span></label><textarea id="alamat" name="alamat" required rows="3" placeholder="Jalan,RT/RW, kelurahan, kecamatan, kota" class="field resize-none"></textarea></div>
+              <div><label for="kota" class="label">Kota/Kabupaten <span class="text-rose-500">*</span></label><input id="kota" name="kota" type="text" required placeholder="Contoh: Bandung" class="field" /></div>
+              <div><label for="kodePos" class="label">Kode Pos <span class="text-rose-500">*</span></label><input id="kodePos" name="kodePos" type="text" inputmode="numeric" required placeholder="00000" class="field" /></div>
+              <div><label for="email" class="label">Email Aktif <span class="text-rose-500">*</span></label><input id="email" name="email" type="email" required placeholder="nama@email.com" class="field" /></div>
+              <div><label for="telepon" class="label">Nomor WhatsApp <span class="text-rose-500">*</span></label><input id="telepon" name="telepon" type="tel" required placeholder="08xxxxxxxxxx" class="field" /></div>
+            </div>
+          </section>
+
+          <!-- Step 2 -->
+          <section class="panel hidden" data-panel="1">
+            <p class="mb-6 text-sm text-slate-500">Masukkan data sekolah asal, pilih kompetensi keahlian, dan isi nilai rapor sebagai bahan seleksi.</p>
+            <div class="grid gap-5 sm:grid-cols-2">
+              <div class="sm:col-span-2"><label for="sekolahAsal" class="label">Nama Sekolah Asal <span class="text-rose-500">*</span></label><input id="sekolahAsal" name="sekolahAsal" type="text" required placeholder="Contoh: SMP Negeri 03 Bandung" class="field" /></div>
+              <div><label for="npsn" class="label">NPSN Sekolah <span class="text-rose-500">*</span></label><input id="npsn" name="npsn" type="text" inputmode="numeric" required placeholder="8 digit NPSN" class="field" /></div>
+              <div><label for="tahunLulus" class="label">Tahun Lulus <span class="text-rose-500">*</span></label><select id="tahunLulus" name="tahunLulus" required class="field"><option value="">Pilih tahun</option><option>2026</option><option>2025</option><option>2024</option></select></div>
+              <div class="sm:col-span-2"><label for="alamatSekolah" class="label">Alamat Sekolah Asal</label><input id="alamatSekolah" name="alamatSekolah" type="text" placeholder="Alamat lengkap sekolah" class="field" /></div>
+              <div><label for="peminatan" class="label">Kompetensi Keahlian Pilihan <span class="text-rose-500">*</span></label><select id="peminatan" name="peminatan" required class="field"><option value="">Pilih kompetensi keahlian</option><option value="Teknik Pemesinan">Teknik Pemesinan</option><option value="Teknik Gambar Mesin">Teknik Gambar Mesin</option><option value="Teknik Pengelasan">Teknik Pengelasan</option><option value="Teknik Jaringan Komputer dan Telekomunikasi">Teknik Jaringan Komputer dan Telekomunikasi</option><option value="Pengembangan Perangkat Lunak dan Gim">Pengembangan Perangkat Lunak dan Gim</option><option value="Desain Komunikasi Visual">Desain Komunikasi Visual</option><option value="Animasi">Animasi</option></select></div>
+              <div><label for="pilihanKe" class="label">Pilihan ke-</label><select id="pilihanKe" name="pilihanKe" class="field"><option>1 (Pilihan Utama)</option><option>2 (Pilihan Cadangan)</option></select></div>
+            </div>
+            <div class="mt-7 rounded-xl border border-slate-200 bg-slate-50 p-5">
+              <h3 class="text-sm font-bold text-slate-900">Nilai Rapor (Semester 1 - 5)</h3>
+              <p class="mt-1 text-xs text-slate-500">Masukkan nilai rata-rata pada mata pelajaran utama.</p>
+              <div class="mt-4 grid gap-4 sm:grid-cols-3">
+                <div><label for="nilaiMatematika" class="label">Matematika <span class="text-rose-500">*</span></label><input id="nilaiMatematika" name="nilaiMatematika" type="number" min="0" max="100" required placeholder="0-100" class="field" /></div>
+                <div><label for="nilaiBIndo" class="label">B. Indonesia <span class="text-rose-500">*</span></label><input id="nilaiBIndo" name="nilaiBIndo" type="number" min="0" max="100" required placeholder="0-100" class="field" /></div>
+                <div><label for="nilaiBInggris" class="label">B. Inggris <span class="text-rose-500">*</span></label><input id="nilaiBInggris" name="nilaiBInggris" type="number" min="0" max="100" required placeholder="0-100" class="field" /></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Step 3 -->
+          <section class="panel hidden" data-panel="2">
+            <p class="mb-6 text-sm text-slate-500">Isi data orang tua/wali sesuai kartu keluarga. Data ini digunakan untuk komunikasi resmi.</p>
+            <div class="rounded-xl border border-slate-200 p-5">
+              <h3 class="flex items-center gap-2 text-sm font-bold text-slate-900"><span class="h-2 w-2 rounded-full bg-brand-600"></span> Data Ayah</h3>
+              <div class="mt-4 grid gap-5 sm:grid-cols-2">
+                <div><label for="namaAyah" class="label">Nama Ayah <span class="text-rose-500">*</span></label><input id="namaAyah" name="namaAyah" type="text" required placeholder="Nama lengkap ayah" class="field" /></div>
+                <div><label for="pekerjaanAyah" class="label">Pekerjaan <span class="text-rose-500">*</span></label><input id="pekerjaanAyah" name="pekerjaanAyah" type="text" required placeholder="Contoh: Karyawan swasta" class="field" /></div>
+                <div><label for="pendidikanAyah" class="label">Pendidikan Terakhir</label><select id="pendidikanAyah" name="pendidikanAyah" class="field"><option value="">Pilih pendidikan</option><option>SD</option><option>SMP</option><option>SMA</option><option>Diploma</option><option>Sarjana</option><option>Pascasarjana</option></select></div>
+                <div><label for="penghasilanAyah" class="label">Penghasilan Bulanan</label><select id="penghasilanAyah" name="penghasilanAyah" class="field"><option value="">Pilih rentang</option><option>&lt; Rp 2.000.000</option><option>Rp 2.000.000 - 5.000.000</option><option>Rp 5.000.000 - 10.000.000</option><option>&gt; Rp 10.000.000</option></select></div>
+              </div>
+            </div>
+            <div class="mt-5 rounded-xl border border-slate-200 p-5">
+              <h3 class="flex items-center gap-2 text-sm font-bold text-slate-900"><span class="h-2 w-2 rounded-full bg-amber-500"></span> Data Ibu</h3>
+              <div class="mt-4 grid gap-5 sm:grid-cols-2">
+                <div><label for="namaIbu" class="label">Nama Ibu <span class="text-rose-500">*</span></label><input id="namaIbu" name="namaIbu" type="text" required placeholder="Nama lengkap ibu" class="field" /></div>
+                <div><label for="pekerjaanIbu" class="label">Pekerjaan <span class="text-rose-500">*</span></label><input id="pekerjaanIbu" name="pekerjaanIbu" type="text" required placeholder="Contoh: Ibu rumah tangga" class="field" /></div>
+                <div><label for="pendidikanIbu" class="label">Pendidikan Terakhir</label><select id="pendidikanIbu" name="pendidikanIbu" class="field"><option value="">Pilih pendidikan</option><option>SD</option><option>SMP</option><option>SMA</option><option>Diploma</option><option>Sarjana</option><option>Pascasarjana</option></select></div>
+                <div><label for="penghasilanIbu" class="label">Penghasilan Bulanan</label><select id="penghasilanIbu" name="penghasilanIbu" class="field"><option value="">Pilih rentang</option><option>&lt; Rp 2.000.000</option><option>Rp 2.000.000 - 5.000.000</option><option>Rp 5.000.000 - 10.000.000</option><option>&gt; Rp 10.000.000</option></select></div>
+              </div>
+            </div>
+            <div class="mt-5 rounded-xl border border-slate-200 p-5">
+              <h3 class="flex items-center gap-2 text-sm font-bold text-slate-900"><span class="h-2 w-2 rounded-full bg-emerald-500"></span> Kontak Darurat</h3>
+              <div class="mt-4 grid gap-5 sm:grid-cols-2">
+                <div><label for="namaWali" class="label">Nama Wali / Penanggung Jawab</label><input id="namaWali" name="namaWali" type="text" placeholder="Nama wali" class="field" /></div>
+                <div><label for="teleponWali" class="label">Nomor Telepon Wali <span class="text-rose-500">*</span></label><input id="teleponWali" name="teleponWali" type="tel" required placeholder="08xxxxxxxxxx" class="field" /></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Step 4 -->
+          <section class="panel hidden" data-panel="3">
+            <p class="mb-6 text-sm text-slate-500">Unggah scan dokumen dengan format JPG, PNG, atau PDF, maksimal 2 MB per berkas.</p>
+            <div class="grid gap-5 sm:grid-cols-2">
+              <div class="unggahan">
+                <label for="fileKK" class="block cursor-pointer rounded-xl border-2 border-dashed border-slate-300 bg-slate-50 p-5 transition hover:border-brand-400 hover:bg-brand-50/50">
+                  <span class="flex items-center gap-4"><span class="grid h-11 w-11 shrink-0 place-items-center rounded-lg bg-brand-100 text-brand-600"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg></span><span><span class="block text-sm font-bold text-slate-900">Kartu Keluarga <span class="text-rose-500">*</span></span><span class="mt-1 block text-[11px] text-slate-500">Scan KK yang masih berlaku</span></span></span>
+                </label>
+                <input id="fileKK" name="fileKK" type="file" accept=".jpg,.jpeg,.png,.pdf" data-label="Kartu Keluarga" required class="sr-only" />
+                <p class="namaFile mt-2 text-xs text-slate-400">Belum ada berkas dipilih</p>
+              </div>
+              <div class="unggahan">
+                <label for="fileAkta" class="block cursor-pointer rounded-xl border-2 border-dashed border-slate-300 bg-slate-50 p-5 transition hover:border-brand-400 hover:bg-brand-50/50">
+                  <span class="flex items-center gap-4"><span class="grid h-11 w-11 shrink-0 place-items-center rounded-lg bg-brand-100 text-brand-600"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg></span><span><span class="block text-sm font-bold text-slate-900">Akta Kelahiran <span class="text-rose-500">*</span></span><span class="mt-1 block text-[11px] text-slate-500">Scan akta kelahiran</span></span></span>
+                </label>
+                <input id="fileAkta" name="fileAkta" type="file" accept=".jpg,.jpeg,.png,.pdf" data-label="Akta Kelahiran" required class="sr-only" />
+                <p class="namaFile mt-2 text-xs text-slate-400">Belum ada berkas dipilih</p>
+              </div>
+              <div class="unggahan">
+                <label for="fileIjazah" class="block cursor-pointer rounded-xl border-2 border-dashed border-slate-300 bg-slate-50 p-5 transition hover:border-brand-400 hover:bg-brand-50/50">
+                  <span class="flex items-center gap-4"><span class="grid h-11 w-11 shrink-0 place-items-center rounded-lg bg-brand-100 text-brand-600"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg></span><span><span class="block text-sm font-bold text-slate-900">Ijazah / SKL <span class="text-rose-500">*</span></span><span class="mt-1 block text-[11px] text-slate-500">Scan ijazah atau surat keterangan lulus</span></span></span>
+                </label>
+                <input id="fileIjazah" name="fileIjazah" type="file" accept=".jpg,.jpeg,.png,.pdf" data-label="Ijazah / SKL" required class="sr-only" />
+                <p class="namaFile mt-2 text-xs text-slate-400">Belum ada berkas dipilih</p>
+              </div>
+              <div class="unggahan">
+                <label for="fileFoto" class="block cursor-pointer rounded-xl border-2 border-dashed border-slate-300 bg-slate-50 p-5 transition hover:border-brand-400 hover:bg-brand-50/50">
+                  <span class="flex items-center gap-4"><span class="grid h-11 w-11 shrink-0 place-items-center rounded-lg bg-brand-100 text-brand-600"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg></span><span><span class="block text-sm font-bold text-slate-900">Pas Foto <span class="text-rose-500">*</span></span><span class="mt-1 block text-[11px] text-slate-500">Foto 3x4 latar biru, maks. 2 MB</span></span></span>
+                </label>
+                <input id="fileFoto" name="fileFoto" type="file" accept=".jpg,.jpeg,.png" data-label="Pas Foto" required class="sr-only" />
+                <p class="namaFile mt-2 text-xs text-slate-400">Belum ada berkas dipilih</p>
+              </div>
+            </div>
+            <div class="mt-6 flex gap-3 rounded-xl border border-brand-100 bg-brand-50 p-4"><svg class="h-5 w-5 shrink-0 text-brand-600" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"/></svg><p class="text-xs leading-relaxed text-brand-800">Pastikan seluruh berkas dapat dibaca dengan jelas. Panitia akan menolak berkas yang buram, terpotong, atau tidak sesuai.</p></div>
+          </section>
+
+          <!-- Step 5 -->
+          <section class="panel hidden" data-panel="4">
+            <p class="mb-6 text-sm text-slate-500">Periksa kembali data Anda sebelum mengirimkan pendaftaran.</p>
+            <div class="overflow-hidden rounded-xl border border-slate-200">
+              <div class="flex items-center justify-between bg-slate-50 px-5 py-3"><h3 class="text-sm font-bold text-slate-900">Ringkasan Data Diri</h3><button type="button" class="keLangkah text-xs font-semibold text-brand-600 hover:underline" data-tujuan="0">Ubah</button></div>
+              <dl class="grid gap-x-6 gap-y-3 px-5 py-4 text-sm sm:grid-cols-2">
+                <div class="flex justify-between gap-3"><dt class="text-slate-500">Nama</dt><dd class="font-semibold text-slate-900" data-ringkas="nama">-</dd></div>
+                <div class="flex justify-between gap-3"><dt class="text-slate-500">NISN</dt><dd class="font-semibold text-slate-900" data-ringkas="nisn">-</dd></div>
+                <div class="flex justify-between gap-3"><dt class="text-slate-500">Tempat, Tgl Lahir</dt><dd class="font-semibold text-slate-900" data-ringkas="lahir">-</dd></div>
+                <div class="flex justify-between gap-3"><dt class="text-slate-500">Email</dt><dd class="font-semibold text-slate-900" data-ringkas="email">-</dd></div>
+              </dl>
+            </div>
+            <div class="mt-4 overflow-hidden rounded-xl border border-slate-200">
+              <div class="flex items-center justify-between bg-slate-50 px-5 py-3"><h3 class="text-sm font-bold text-slate-900">Sekolah & Kompetensi</h3><button type="button" class="keLangkah text-xs font-semibold text-brand-600 hover:underline" data-tujuan="1">Ubah</button></div>
+              <dl class="grid gap-x-6 gap-y-3 px-5 py-4 text-sm sm:grid-cols-2">
+                <div class="flex justify-between gap-3"><dt class="text-slate-500">Sekolah Asal</dt><dd class="font-semibold text-slate-900" data-ringkas="sekolah">-</dd></div>
+                <div class="flex justify-between gap-3"><dt class="text-slate-500">Kompetensi Keahlian</dt><dd class="font-semibold text-slate-900" data-ringkas="peminatan">-</dd></div>
+              </dl>
+            </div>
+            <div class="mt-4 overflow-hidden rounded-xl border border-slate-200">
+              <div class="flex items-center justify-between bg-slate-50 px-5 py-3"><h3 class="text-sm font-bold text-slate-900">Berkas Terunggah</h3><button type="button" class="keLangkah text-xs font-semibold text-brand-600 hover:underline" data-tujuan="3">Ubah</button></div>
+              <ul class="space-y-2 px-5 py-4 text-sm" id="ringkasBerkas"></ul>
+            </div>
+            <label class="mt-6 flex cursor-pointer items-start gap-3 rounded-xl border border-slate-200 bg-slate-50 p-4">
+              <input id="setuju" name="setuju" type="checkbox" class="mt-0.5 h-4 w-4 accent-brand-600" />
+              <span class="text-xs leading-relaxed text-slate-600">Saya menyatakan bahwa semua data yang diisi <b>benar dan sesuai dengan dokumen resmi</b>. Saya bersedia menerima sanksi apabila terdapat ketidaksesuaian.</span>
+            </label>
+          </section>
+
+          <!-- Success -->
+          <section class="hidden py-10 text-center" data-panel="5">
+            <div class="mx-auto grid h-20 w-20 place-items-center rounded-full bg-emerald-100 text-emerald-600"><svg class="h-10 w-10" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg></div>
+            <h2 class="mt-6 text-2xl font-extrabold text-slate-900">Formulir Berhasil Dikirim</h2>
+            <p class="mx-auto mt-3 max-w-md text-sm leading-relaxed text-slate-600">Terima kasih telah mendaftar di SMK Negeri 2 Bandung. Berkas Anda akan diperiksa panitia dan statusnya dapat dipantau melalui portal.</p>
+            <div class="mx-auto mt-6 max-w-sm rounded-xl border border-slate-200 bg-slate-50 p-5">
+              <p class="text-xs text-slate-500">Status Berkas</p>
+              <p class="mt-1 text-sm font-bold text-brand-600">Menunggu verifikasi panitia</p>
+            </div>
+            <div class="mt-7 flex flex-wrap justify-center gap-3"><a href="katalog.html" class="rounded-lg bg-brand-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-brand-700">Lihat Daftar Pendaftar</a><a href="index.html" class="rounded-lg border border-slate-200 px-5 py-2.5 text-sm font-semibold text-slate-600 hover:bg-slate-50">Kembali ke Beranda</a></div>
+          </section>
+
+          <!-- Navigation -->
+          <div id="navigasi" class="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 pt-6">
+            <button type="button" id="btnSebelumnya" class="hidden rounded-lg border border-slate-200 px-5 py-2.5 text-sm font-semibold text-slate-600 transition hover:bg-slate-50">Sebelumnya</button>
+            <span class="text-xs text-slate-400 sm:block">Field bertanda <span class="font-bold text-rose-500">*</span> wajib diisi</span>
+            <button type="button" id="btnLanjut" class="ml-auto rounded-lg bg-brand-600 px-6 py-2.5 text-sm font-bold text-white shadow-md shadow-brand-600/25 transition hover:bg-brand-700">Lanjutkan →</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <footer class="bg-slate-900 py-8 text-center text-xs text-slate-500"><p>© 2026 SMK Negeri 2 Bandung · Portal Resmi PPDB</p></footer>
+
+  <style type="text/tailwindcss">
+    @layer components {
+      .label { @apply block text-sm font-semibold text-slate-700; }
+      .field { @apply mt-2 w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-brand-500 focus:ring-2 focus:ring-brand-100; }
+    }
+  </style>
+
+  <script>
+    const panels = Array.from(document.querySelectorAll('.panel'));
+    const langkah = Array.from(document.querySelectorAll('.langkah'));
+    const judul = ['Data Diri Calon Siswa', 'Data Sekolah Asal', 'Data Orang Tua / Wali', 'Unggah Berkas Persyaratan', 'Review & Kirim Pendaftaran'];
+    const btnSebelumnya = document.getElementById('btnSebelumnya');
+    const btnLanjut = document.getElementById('btnLanjut');
+    const pesanError = document.getElementById('pesanError');
+    const navigasi = document.getElementById('navigasi');
+    let aktif = 0;
+
+    function tampilkan(index) {
+      aktif = index;
+      panels.forEach(function (p, i) {
+        if (i === index) p.classList.remove('hidden'); else p.classList.add('hidden');
+      });
+      langkah.forEach(function (l, i) {
+        const nomor = l.querySelector('.nomor');
+        if (i < index) {
+          nomor.textContent = '✓';
+          nomor.className = 'nomor grid h-8 w-8 shrink-0 place-items-center rounded-full bg-emerald-500 text-xs font-bold text-white';
+        } else if (i === index) {
+          nomor.textContent = String(i + 1);
+          nomor.className = 'nomor grid h-8 w-8 shrink-0 place-items-center rounded-full bg-brand-600 text-xs font-bold text-white ring-4 ring-brand-100';
+        } else {
+          nomor.textContent = String(i + 1);
+          nomor.className = 'nomor grid h-8 w-8 shrink-0 place-items-center rounded-full bg-slate-200 text-xs font-bold text-slate-500';
+        }
+        l.className = 'langkah flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left transition' + (i === index ? ' bg-brand-50' : '');
+      });
+      document.getElementById('langkahSekarang').textContent = index + 1;
+      document.getElementById('judulLangkah').textContent = judul[index];
+      const persen = Math.round(((index + 1) / 5) * 100);
+      document.getElementById('persentase').textContent = persen + '%';
+      document.getElementById('progressBar').style.width = persen + '%';
+      btnSebelumnya.classList.toggle('hidden', index === 0);
+      btnLanjut.textContent = index === 4 ? 'Kirim Pendaftaran' : 'Lanjutkan →';
+      pesanError.classList.add('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (index === 4) isiRingkasan();
+    }
+
+    function validasi(index) {
+      let valid = true;
+      let pertama = null;
+      const panel = panels[index];
+      panel.querySelectorAll('[required]').forEach(function (el) {
+        let isi = el.value.trim();
+        if (el.type === 'radio') {
+          isi = Array.from(panel.querySelectorAll('input[name="' + el.name + '"]')).some(function (r) { return r.checked; }) ? 'ya' : '';
+        }
+        if (!isi && el.type === 'file') {
+          const file = el.files && el.files[0];
+          isi = file ? file.name : '';
+        }
+        if (!isi) {
+          valid = false;
+          el.classList.add('!border-rose-400', '!ring-rose-100');
+          if (!pertama) pertama = el;
+        } else {
+          el.classList.remove('!border-rose-400', '!ring-rose-100');
+        }
+      });
+      if (index === 4 && !document.getElementById('setuju').checked) {
+        valid = false;
+        pesanError.textContent = 'Anda harus menyetujui pernyataan data sebelum mengirim pendaftaran.';
+        pesanError.classList.remove('hidden');
+        return false;
+      }
+      if (!valid) {
+        pesanError.textContent = 'Harap lengkapi seluruh field yang wajib diisi sebelum melanjutkan.';
+        pesanError.classList.remove('hidden');
+        if (pertama) pertama.focus();
+      }
+      return valid;
+    }
+
+    function isiRingkasan() {
+      const nilai = function (id) { const el = document.getElementById(id); return el && el.value ? el.value : '-'; };
+      const set = function (key, val) { const el = document.querySelector('[data-ringkas="' + key + '"]'); if (el) el.textContent = val; };
+      set('nama', nilai('nama'));
+      set('nisn', nilai('nisn'));
+      set('lahir', nilai('tempatLahir') + ', ' + nilai('tanggalLahir'));
+      set('email', nilai('email'));
+      set('sekolah', nilai('sekolahAsal'));
+      set('peminatan', nilai('peminatan'));
+      const daftar = document.getElementById('ringkasBerkas');
+      daftar.innerHTML = '';
+      ['fileKK', 'fileAkta', 'fileIjazah', 'fileFoto'].forEach(function (id) {
+        const input = document.getElementById(id);
+        const label = input.dataset.label;
+        const nama = input.files && input.files[0] ? input.files[0].name : 'Belum diunggah';
+        const li = document.createElement('li');
+        li.className = 'flex items-center justify-between gap-3';
+        li.innerHTML = '<span class="text-slate-600">' + label + '</span><span class="truncate font-semibold text-slate-900">' + nama + '</span>';
+        daftar.appendChild(li);
+      });
+    }
+
+    btnLanjut.addEventListener('click', function () {
+      if (!validasi(aktif)) return;
+      if (aktif === 4) {
+        panels.forEach(function (p, i) { if (i === 5) p.classList.remove('hidden'); });
+        document.getElementById('judulLangkah').textContent = 'Pendaftaran Selesai';
+        langkah.forEach(function (l) {
+          l.querySelector('.nomor').textContent = '✓';
+          l.querySelector('.nomor').className = 'nomor grid h-8 w-8 shrink-0 place-items-center rounded-full bg-emerald-500 text-xs font-bold text-white';
+        });
+        document.getElementById('persentase').textContent = '100%';
+        document.getElementById('progressBar').style.width = '100%';
+        navigasi.classList.add('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+      tampilkan(aktif + 1);
+    });
+
+    btnSebelumnya.addEventListener('click', function () { if (aktif > 0) tampilkan(aktif - 1); });
+    langkah.forEach(function (l) { l.addEventListener('click', function () { const t = Number(l.dataset.step); if (t <= aktif) tampilkan(t); }); });
+    document.querySelectorAll('.keLangkah').forEach(function (b) { b.addEventListener('click', function () { tampilkan(Number(b.dataset.tujuan)); }); });
+
+    document.querySelectorAll('input[type="file"]').forEach(function (input) {
+      input.addEventListener('change', function () {
+        const teks = input.closest('.unggahan').querySelector('.namaFile');
+        teks.textContent = input.files && input.files[0] ? '✓ ' + input.files[0].name : 'Belum ada berkas dipilih';
+        teks.className = 'namaFile mt-2 text-xs font-semibold ' + (input.files && input.files[0] ? 'text-emerald-600' : 'text-slate-400');
+      });
+    });
+
+    document.querySelectorAll('.field, input[type="radio"], input[type="file"]').forEach(function (el) {
+      el.addEventListener('input', function () { el.classList.remove('!border-rose-400', '!ring-rose-100'); });
+    });
+  </script>
+</body>
+</html>

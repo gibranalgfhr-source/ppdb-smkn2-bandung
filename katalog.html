@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daftar Pendaftar — PPDB SMK Negeri 2 Bandung</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'] },
+          colors: {
+            brand: {
+              50:'#eff6ff',100:'#dbeafe',200:'#bfdbfe',300:'#93c5fd',400:'#60a5fa',
+              500:'#3b82f6',600:'#2563eb',700:'#1d4ed8',800:'#1e40af',900:'#1e3a8a',950:'#172554'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body class="bg-slate-50 font-sans text-slate-600 antialiased">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-50 border-b border-slate-200 bg-white/90 backdrop-blur-md">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex h-16 items-center justify-between">
+        <a href="index.html" class="flex items-center gap-3">
+          <span class="grid h-10 w-10 place-items-center rounded-xl bg-brand-600 text-white shadow-lg shadow-brand-600/25"><svg class="h-6 w-6" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3L1 9l11 6 11-6-11-6zm-2.5 8.83v3.66c-2.38.42-4.2 1.85-5 3.51L12 21l7.5-5c-.8-1.66-2.62-3.09-5-3.51v-3.66L12 14.5l-2.5-2.67zM21 11v6h1v-6h-1z"/></svg></span>
+          <span class="leading-tight"><span class="block text-base font-extrabold tracking-tight text-slate-900">PPDB <span class="text-brand-600">2026</span></span><span class="block text-[11px] font-medium text-slate-500">SMK Negeri 2 Bandung</span></span>
+        </a>
+        <nav class="hidden items-center gap-8 text-sm font-semibold text-slate-600 md:flex">
+          <a href="index.html" class="transition hover:text-brand-600">Beranda</a>
+          <a href="katalog.html" class="text-brand-600">Pendaftar</a>
+          <a href="index.html#panduan" class="transition hover:text-brand-600">Panduan</a>
+          <a href="index.html#pengumuman" class="transition hover:text-brand-600">Pengumuman</a>
+        </nav>
+        <div class="flex items-center gap-2 sm:gap-3">
+          <a href="login.html" class="hidden rounded-lg px-3 py-2 text-sm font-semibold text-slate-600 transition hover:bg-slate-100 hover:text-brand-600 sm:inline-flex">Login Panitia</a>
+          <a href="form-aksi.html" class="rounded-lg bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white shadow-md shadow-brand-600/25 transition hover:bg-brand-700">Daftar Sekarang</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Breadcrumb & Title -->
+  <div class="border-b border-slate-200 bg-white">
+    <div class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap items-center justify-between gap-5">
+        <div>
+          <nav class="flex items-center gap-2 text-xs font-medium text-slate-400"><a href="index.html" class="hover:text-brand-600">Beranda</a><span>/</span><span class="text-slate-600">Pendaftar</span></nav>
+          <h1 class="mt-3 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">Daftar Calon Siswa</h1>
+          <p class="mt-2 text-sm text-slate-600">Data pendaftar yang masuk melalui portal PPDB 2026 akan ditampilkan di halaman ini.</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="rounded-xl bg-brand-50 px-4 py-3 text-center"><span class="block text-xl font-extrabold text-brand-700">0</span><span class="block text-[11px] font-medium text-brand-600">Total Pendaftar</span></span>
+          <span class="rounded-xl bg-emerald-50 px-4 py-3 text-center"><span class="block text-xl font-extrabold text-emerald-700">0</span><span class="block text-[11px] font-medium text-emerald-600">Terverifikasi</span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+
+    <!-- Kompetensi Keahlian -->
+    <section>
+      <div class="flex flex-wrap items-end justify-between gap-3">
+        <div><h2 class="text-lg font-extrabold text-slate-900">Kompetensi Keahlian</h2><p class="mt-1 text-sm text-slate-500">Program keahlian yang tersedia di SMK Negeri 2 Bandung.</p></div>
+        <a href="form-aksi.html" class="text-sm font-semibold text-brand-600 hover:underline">Isi formulir pendaftaran →</a>
+      </div>
+      <div class="mt-5 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <div class="rounded-2xl border border-slate-200 border-t-2 border-t-brand-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+          <div class="flex items-center justify-between"><p class="text-xs font-bold tracking-widest text-brand-600">01</p><span class="rounded-full bg-brand-50 px-2 py-1 text-[10px] font-bold text-brand-700">TM</span></div>
+          <h3 class="mt-3 text-base font-bold text-slate-900">Teknik Pemesinan</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-500">Pembelajaran proses produksi, permesinan, dan teknologi manufaktur.</p>
+        </div>
+        <div class="rounded-2xl border border-slate-200 border-t-2 border-t-brand-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+          <div class="flex items-center justify-between"><p class="text-xs font-bold tracking-widest text-brand-600">02</p><span class="rounded-full bg-brand-50 px-2 py-1 text-[10px] font-bold text-brand-700">GM</span></div>
+          <h3 class="mt-3 text-base font-bold text-slate-900">Teknik Gambar Mesin</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-500">Gambar teknis, desain komponen, dan dokumentasi rekayasa.</p>
+        </div>
+        <div class="rounded-2xl border border-slate-200 border-t-2 border-t-brand-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+          <div class="flex items-center justify-between"><p class="text-xs font-bold tracking-widest text-brand-600">03</p><span class="rounded-full bg-brand-50 px-2 py-1 text-[10px] font-bold text-brand-700">LW</span></div>
+          <h3 class="mt-3 text-base font-bold text-slate-900">Teknik Pengelasan</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-500">Praktik pengelasan logam, keselamatan kerja, dan fabrikasi.</p>
+        </div>
+        <div class="rounded-2xl border border-slate-200 border-t-2 border-t-brand-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+          <div class="flex items-center justify-between"><p class="text-xs font-bold tracking-widest text-brand-600">04</p><span class="rounded-full bg-brand-50 px-2 py-1 text-[10px] font-bold text-brand-700">TKJ</span></div>
+          <h3 class="mt-3 text-base font-bold text-slate-900">Teknik Jaringan Komputer dan Telekomunikasi</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-500">Instalasi, konfigurasi, dan pemeliharaan jaringan komputer.</p>
+        </div>
+        <div class="rounded-2xl border border-slate-200 border-t-2 border-t-brand-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+          <div class="flex items-center justify-between"><p class="text-xs font-bold tracking-widest text-brand-600">05</p><span class="rounded-full bg-brand-50 px-2 py-1 text-[10px] font-bold text-brand-700">RPL</span></div>
+          <h3 class="mt-3 text-base font-bold text-slate-900">Pengembangan Perangkat Lunak dan Gim</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-500">Pemrograman, pengembangan aplikasi, dan produksi gim sederhana.</p>
+        </div>
+        <div class="rounded-2xl border border-slate-200 border-t-2 border-t-brand-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+          <div class="flex items-center justify-between"><p class="text-xs font-bold tracking-widest text-brand-600">06</p><span class="rounded-full bg-brand-50 px-2 py-1 text-[10px] font-bold text-brand-700">DKV</span></div>
+          <h3 class="mt-3 text-base font-bold text-slate-900">Desain Komunikasi Visual</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-500">Desain grafis, tipografi, dan media komunikasi visual.</p>
+        </div>
+        <div class="rounded-2xl border border-slate-200 border-t-2 border-t-brand-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+          <div class="flex items-center justify-between"><p class="text-xs font-bold tracking-widest text-brand-600">07</p><span class="rounded-full bg-brand-50 px-2 py-1 text-[10px] font-bold text-brand-700">AN</span></div>
+          <h3 class="mt-3 text-base font-bold text-slate-900">Animasi</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-500">Teknik animasi 2D/3D, storyboard, dan produksi multimedia.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Daftar Pendaftar -->
+    <section class="mt-12">
+      <div class="flex flex-wrap items-end justify-between gap-3">
+        <div><h2 class="text-lg font-extrabold text-slate-900">Pendaftar Terbaru</h2><p class="mt-1 text-sm text-slate-500">Cari dan filter pendaftar berdasarkan kompetensi keahlian atau status berkas.</p></div>
+      </div>
+
+      <div class="mt-5 rounded-2xl border border-slate-200 bg-white shadow-sm">
+        <div class="flex flex-wrap items-center gap-3 border-b border-slate-200 p-4">
+          <div class="relative min-w-[220px] flex-1">
+            <svg class="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clip-rule="evenodd"/></svg>
+            <input id="cari" type="search" placeholder="Cari nama atau nomor pendaftaran..." class="w-full rounded-lg border border-slate-200 bg-slate-50 py-2.5 pl-9 pr-3 text-sm outline-none transition placeholder:text-slate-400 focus:border-brand-500 focus:bg-white focus:ring-2 focus:ring-brand-100" />
+          </div>
+          <select id="filterStatus" class="rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm font-medium text-slate-600 outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-100">
+            <option value="semua">Semua Status</option>
+            <option value="Terverifikasi">Terverifikasi</option>
+            <option value="Menunggu">Menunggu</option>
+            <option value="Ditolak">Ditolak</option>
+          </select>
+          <select id="filterPeminatan" class="rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm font-medium text-slate-600 outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-100">
+            <option value="semua">Semua Kompetensi</option>
+            <option value="Teknik Pemesinan">Teknik Pemesinan</option>
+            <option value="Teknik Gambar Mesin">Teknik Gambar Mesin</option>
+            <option value="Teknik Pengelasan">Teknik Pengelasan</option>
+            <option value="Teknik Jaringan Komputer dan Telekomunikasi">Teknik Jaringan Komputer dan Telekomunikasi</option>
+            <option value="Pengembangan Perangkat Lunak dan Gim">Pengembangan Perangkat Lunak dan Gim</option>
+            <option value="Desain Komunikasi Visual">Desain Komunikasi Visual</option>
+            <option value="Animasi">Animasi</option>
+          </select>
+          <span class="ml-auto text-xs text-slate-500">Menampilkan <b id="jumlahTampil" class="text-slate-800">0</b> pendaftar</span>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full min-w-[760px] text-left text-sm">
+            <thead class="bg-slate-50 text-xs font-bold uppercase tracking-wide text-slate-500">
+              <tr><th class="px-5 py-3.5">No. Pendaftaran</th><th class="px-5 py-3.5">Nama Calon Siswa</th><th class="px-5 py-3.5">Asal Sekolah</th><th class="px-5 py-3.5">Kompetensi Keahlian</th><th class="px-5 py-3.5">Status Berkas</th><th class="px-5 py-3.5 text-right">Tanggal</th></tr>
+            </thead>
+            <tbody id="barisPendaftar" class="divide-y divide-slate-100">
+              <tr><td colspan="6" class="px-5 py-16 text-center">
+                <div class="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-slate-100 text-slate-400"><svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path stroke-linecap="round" stroke-linejoin="round" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4"/></svg></div>
+                <p class="mt-4 text-sm font-bold text-slate-900">Belum ada pendaftar</p>
+                <p class="mx-auto mt-1 max-w-sm text-xs text-slate-500">Data calon siswa akan muncul di sini setelah formulir pendaftaran diisi dan dikirim.</p>
+                <a href="form-aksi.html" class="mt-5 inline-flex rounded-lg bg-brand-600 px-4 py-2 text-xs font-bold text-white hover:bg-brand-700">Isi Formulir Pendaftaran</a>
+              </td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 px-5 py-4">
+          <p class="text-xs text-slate-500">Halaman 1 dari 1 · 0 pendaftar</p>
+          <div class="flex items-center gap-1.5">
+            <button class="grid h-8 w-8 place-items-center rounded-lg border border-slate-200 text-slate-300" disabled><svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M12.79 5.23a1 1 0 01-.02 1.41L8.582 11l4.187 4.36a1 1 0 01-1.438 1.38l-4.9-5.1a1 1 0 010-1.4l4.9-5.1a1 1 0 011.39.02z" clip-rule="evenodd"/></svg></button>
+            <button class="grid h-8 w-8 place-items-center rounded-lg bg-brand-600 text-sm font-bold text-white">1</button>
+            <button class="grid h-8 w-8 place-items-center rounded-lg border border-slate-200 text-slate-300" disabled><svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M7.21 14.77a1 1 0 01.02-1.41L11.418 9 7.23 4.64a1 1 0 011.438-1.38l4.9 5.1a1 1 0 010 1.4l-4.9 5.1a1 1 0 01-1.39-.02z" clip-rule="evenodd"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Info -->
+    <section class="mt-8 grid gap-5 md:grid-cols-3">
+      <div class="rounded-2xl border border-brand-100 bg-brand-50 p-5"><h3 class="text-sm font-bold text-brand-900">Status Berkas</h3><p class="mt-2 text-xs leading-relaxed text-brand-800">Data yang ditampilkan merupakan informasi publik. Pastikan nomor pendaftaran Anda sesuai dengan bukti pendaftaran.</p></div>
+      <div class="rounded-2xl border border-amber-100 bg-amber-50 p-5"><h3 class="text-sm font-bold text-amber-900">Butuh Bantuan?</h3><p class="mt-2 text-xs leading-relaxed text-amber-800">Hubungi panitia PPDB di 022-7234285 atau email humas@smkn2bandung.sch.id pada jam kerja.</p></div>
+      <div class="rounded-2xl border border-emerald-100 bg-emerald-50 p-5"><h3 class="text-sm font-bold text-emerald-900">Tahap Seleksi</h3><p class="mt-2 text-xs leading-relaxed text-emerald-800">Berkas diperiksa panitia, kemudian hasil seleksi diumumkan melalui portal pendaftar.</p></div>
+    </section>
+  </main>
+
+  <footer class="bg-slate-900 py-8 text-center text-xs text-slate-500"><p>© 2026 SMK Negeri 2 Bandung · Portal Resmi PPDB</p></footer>
+
+  <script>
+    const cari = document.getElementById('cari');
+    const filterStatus = document.getElementById('filterStatus');
+    const filterPeminatan = document.getElementById('filterPeminatan');
+    const baris = Array.from(document.querySelectorAll('.baris'));
+    const jumlahTampil = document.getElementById('jumlahTampil');
+
+    function terapkanFilter() {
+      const kata = cari.value.toLowerCase().trim();
+      const status = filterStatus.value;
+      const peminatan = filterPeminatan.value;
+      let n = 0;
+      baris.forEach(function (b) {
+        const cocok = b.dataset.nama.toLowerCase().includes(kata) || b.textContent.toLowerCase().includes(kata);
+        const statusOk = status === 'semua' || b.dataset.status === status;
+        const pinOk = peminatan === 'semua' || b.dataset.peminatan === peminatan;
+        const tampil = cocok && statusOk && pinOk;
+        b.style.display = tampil ? '' : 'none';
+        if (tampil) n++;
+      });
+      jumlahTampil.textContent = n;
+    }
+    cari.addEventListener('input', terapkanFilter);
+    filterStatus.addEventListener('change', terapkanFilter);
+    filterPeminatan.addEventListener('change', terapkanFilter);
+  </script>
+</body>
+</html>
